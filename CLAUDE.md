@@ -34,5 +34,7 @@ New shells may not have Node/Git/gh on PATH; refresh first:
 - After any change: `npm run build` must pass with no errors; check /contact at 390px wide.
 
 ## Status
-- 2026-12-04: site built and committed locally. NOT yet deployed: waiting on `gh auth login` and HOSTINGER_API_TOKEN in `.env`. Then run deploy steps (repo → Pages → custom domain → DNS → HTTPS) and verify.
+- 2026-12-04: deployed. GitHub repo: https://github.com/shubhambhauka/shubhambhauka-site (public, Pages via Actions, custom domain set).
+  Hostinger DNS: @ → GitHub's 4 A + 4 AAAA records, www CNAME → shubhambhauka.github.io. This replaced Hostinger Website Builder's "coming soon" placeholder (ALIAS @, CNAME www); backup in backups/ (gitignored). Zone had no MX/TXT records.
+- Pending [FILL] items: photo, social handles, email, WhatsApp, community and newsletter links.
 - Update this section when status changes.
