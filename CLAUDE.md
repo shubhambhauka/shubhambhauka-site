@@ -1,0 +1,38 @@
+# shubhambhauka.com — guide for Claude
+
+Personal website + Instagram link-in-bio for Shubham Bhauka (Chartered Accountant, Bengaluru; from Jamshedpur; age 29).
+Interests: finance, taxation, equity markets, politics, economics, travel, spirituality, fitness, learning, deep conversations.
+Goal: build a community and a personal brand. Voice: first person, warm, curious, no jargon, no exaggeration.
+
+## Stack
+Astro 7 (static) · plain CSS with tokens · tiny inline vanilla JS · GitHub Pages · DNS at Hostinger.
+Domain: shubhambhauka.com. Repo name: shubhambhauka-site. Link-in-bio URL: /contact (alias /links).
+
+## Where things live (edit data, not components)
+- Bio, interests, journey, "Now": `src/data/profile.ts`
+- Social URLs, email, WhatsApp, community/newsletter: `src/data/socials.ts` (empty = hidden everywhere)
+- Link-in-bio buttons (order, featured, enabled, start/end dates): `src/data/links.ts`
+- Nav, SEO, analytics flag, footer note: `src/data/site.config.ts`
+- Theme (colours, fonts, spacing): `src/styles/tokens.css` only
+- Blog posts: one `.md` per post in `src/content/writing/` (schema in `src/content.config.ts`)
+- Favicons + OG image: `npm run assets` (scripts/generate-assets.mjs)
+- Placeholders still to fill are marked `[FILL]` — grep for it.
+- Human docs: docs/HOW-TO.md, docs/ARCHITECTURE.md, docs/COMPLIANCE.md
+
+## Commands (Windows / PowerShell)
+New shells may not have Node/Git/gh on PATH; refresh first:
+`$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")`
+- `npm run dev` (localhost:4321) · `npm run build` · `npm run assets`
+- Deploy = commit and push to `main`; GitHub Actions builds and publishes. A nightly build (00:05 IST) applies scheduled links.
+- Infra scripts: scripts/setup-github.sh, setup-dns.sh, verify.sh. Hostinger token lives only in gitignored `.env`; never print or commit it.
+
+## Rules to keep
+- Mobile-first for Instagram's in-app browser: tap targets ≥48px, body ≥16px, no external fonts/scripts, keep pages <100KB and JS tiny, respect reduced motion and dark mode.
+- Compliance (Indian CA discussing markets): no solicitation ("hire me", fees, client names, testimonials), no buy/sell calls or tips, keep the disclaimer footer. Content is education and personal opinion only.
+- Never invent facts about Shubham (qualifications, employers, numbers, achievements). Ask instead.
+- Do not put Shubham's private email or phone on the site unless he gives them for that purpose.
+- After any change: `npm run build` must pass with no errors; check /contact at 390px wide.
+
+## Status
+- 2026-12-04: site built and committed locally. NOT yet deployed: waiting on `gh auth login` and HOSTINGER_API_TOKEN in `.env`. Then run deploy steps (repo → Pages → custom domain → DNS → HTTPS) and verify.
+- Update this section when status changes.
