@@ -35,6 +35,15 @@ export const links: LinkItem[] = [
     group: 'featured',
   },
   {
+    id: 'whatsapp-channel',
+    label: 'Follow my WhatsApp channel',
+    url: community.channelUrl,
+    icon: 'whatsapp',
+    subtitle: 'Updates, new posts & ideas, straight to WhatsApp',
+    enabled: true,
+    group: 'content',
+  },
+  {
     id: 'community',
     label: 'Join the community',
     url: '/community/',
@@ -63,7 +72,7 @@ export const links: LinkItem[] = [
   },
   {
     id: 'instagram',
-    label: 'Instagram',
+    label: 'Follow on Instagram',
     url: social('instagram'),
     icon: 'instagram',
     enabled: true,

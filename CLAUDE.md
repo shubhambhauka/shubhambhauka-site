@@ -36,5 +36,7 @@ New shells may not have Node/Git/gh on PATH; refresh first:
 ## Status
 - 2026-12-04: deployed. GitHub repo: https://github.com/shubhambhauka/shubhambhauka-site (public, Pages via Actions, custom domain set).
   Hostinger DNS: @ → GitHub's 4 A + 4 AAAA records, www CNAME → shubhambhauka.github.io. This replaced Hostinger Website Builder's "coming soon" placeholder (ALIAS @, CNAME www); backup in backups/ (gitignored). Zone had no MX/TXT records.
-- Pending [FILL] items: photo, social handles, email, WhatsApp, community and newsletter links.
+- 2026-12-04: added Instagram/YouTube/X (@shubhambhauka), WhatsApp channel, GoatCounter analytics (code "shubhambhauka").
+- Pending [FILL]: photo, signature font, LinkedIn, Telegram, WhatsApp number, newsletter, discussion-group link.
+- Email ON HOLD by user's choice. Recommended: free ImprovMX forwarding (MX + SPF TXT at Hostinger) to Gmail; upgrade to Zoho Mail Lite if he wants proper sending. Never remove MX/TXT when editing DNS.
 - Update this section when status changes.

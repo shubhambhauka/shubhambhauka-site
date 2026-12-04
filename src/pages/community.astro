@@ -51,6 +51,11 @@ const expect = [
           <p>Tap below to join on {community.platform}. Say hi and tell us what you're curious about.</p>
           <Button href={community.joinUrl} icon="arrow" block>Join the community</Button>
         </>
+      ) : community.channelUrl ? (
+        <>
+          <p>Start by following my WhatsApp channel. It's where I share updates, new posts and the first invites when the discussion group opens.</p>
+          <Button href={community.channelUrl} icon="whatsapp" block>Follow the WhatsApp channel</Button>
+        </>
       ) : (
         <>
           <p>The community is opening soon. Follow along so you don't miss the invite.</p>

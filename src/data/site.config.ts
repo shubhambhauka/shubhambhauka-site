@@ -28,10 +28,11 @@ export const site = {
 
   // Privacy-friendly analytics. Off by default; no cookies either way.
   // To turn on: create a free GoatCounter site, put its code below, set enabled: true.
+  // Dashboard: https://shubhambhauka.goatcounter.com (free GoatCounter account, code "shubhambhauka").
   analytics: {
-    enabled: false,
+    enabled: true,
     provider: 'goatcounter' as const,
-    goatcounterCode: '', // [FILL] e.g. 'shubhambhauka' → https://shubhambhauka.goatcounter.com
+    goatcounterCode: 'shubhambhauka',
   },
 };
 

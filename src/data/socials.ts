@@ -11,10 +11,10 @@ export interface Social {
 }
 
 export const socials: Social[] = [
-  { id: 'instagram', label: 'Instagram', icon: 'instagram', url: '' }, // [FILL] https://instagram.com/<handle>
-  { id: 'youtube', label: 'YouTube', icon: 'youtube', url: '' }, // [FILL] https://youtube.com/@<handle>
+  { id: 'instagram', label: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/shubhambhauka/' },
+  { id: 'youtube', label: 'YouTube', icon: 'youtube', url: 'https://www.youtube.com/@shubhambhauka' },
   { id: 'linkedin', label: 'LinkedIn', icon: 'linkedin', url: '' }, // [FILL] https://www.linkedin.com/in/<handle>
-  { id: 'x', label: 'X', icon: 'x', url: '' }, // [FILL] https://x.com/<handle>
+  { id: 'x', label: 'X', icon: 'x', url: 'https://x.com/shubhambhauka' },
   { id: 'telegram', label: 'Telegram', icon: 'send', url: '' }, // [FILL] https://t.me/<handle>
 ];
 
@@ -27,9 +27,11 @@ export const contact = {
 
 // Community & newsletter destinations.
 export const community = {
-  // [FILL] WhatsApp Community / Telegram group invite link
+  // WhatsApp Channel for updates (one-way broadcast).
+  channelUrl: 'https://whatsapp.com/channel/0029Vb8rNSA2975HCLDl6J1q',
+  // [FILL] later: WhatsApp Community / Telegram group invite link for two-way discussion
   joinUrl: '',
-  platform: 'WhatsApp / Telegram',
+  platform: 'WhatsApp',
   // [FILL] Substack / Beehiiv / Buttondown link
   newsletterUrl: '',
 };
