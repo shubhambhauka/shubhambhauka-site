@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import CredentialsStrip from '../components/sections/CredentialsStrip.astro';
 import InterestsGrid from '../components/sections/InterestsGrid.astro';
-import NowSection from '../components/sections/NowSection.astro';
 import PostList from '../components/sections/PostList.astro';
 import Section from '../components/ui/Section.astro';
 import Button from '../components/ui/Button.astro';
@@ -26,8 +25,8 @@ const posts = await getPosts();
     <div class="more"><Button href="/writing/" variant="secondary" icon="arrow">All writing</Button></div>
   </Section>
 
-  <Section eyebrow="Now" title="What I'm learning, reading and thinking about">
-    <NowSection />
+  <Section eyebrow="Travel" title="Places that shaped how I think" intro="A growing map of everywhere I've been, and where I'm headed next.">
+    <Button href="/travel/" icon="arrow">Open my travel map</Button>
   </Section>
 
   <Section tone="soft">

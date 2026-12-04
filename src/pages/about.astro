@@ -5,7 +5,6 @@ import { Picture } from 'astro:assets';
 import Button from '../components/ui/Button.astro';
 import portrait from '../assets/images/about.jpg';
 import InterestsGrid from '../components/sections/InterestsGrid.astro';
-import NowSection from '../components/sections/NowSection.astro';
 import { profile } from '../data/profile';
 ---
 
@@ -49,10 +48,13 @@ import { profile } from '../data/profile';
 
   <Section eyebrow="Interests" title="What I care about">
     <InterestsGrid />
+    <div class="more"><Button href="/travel/" variant="ghost" icon="arrow">See my travel map</Button></div>
   </Section>
 
-  <Section eyebrow="Now" title="Currently" tone="soft">
-    <NowSection />
+  <Section eyebrow="Experience" title="Where I've spent my working hours" tone="soft">
+    <ul class="chips">
+      {profile.expertise.map((e) => <li>{e}</li>)}
+    </ul>
   </Section>
 
   <Section>
@@ -71,6 +73,9 @@ import { profile } from '../data/profile';
   .portrait { margin: 0; max-width: 26rem; }
   .portrait :global(img) { width: 100%; height: auto; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; object-fit: cover; }
   .prose p:first-child { font-size: var(--fs-lg); }
+  .more { margin-top: var(--s-4); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .chips li { padding: var(--s-2) var(--s-4); border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--border); font-size: var(--fs-sm); font-weight: 600; }
   .journey { list-style: none; margin: 0; padding: 0; max-width: var(--measure); }
   .journey li { display: flex; gap: var(--s-4); position: relative; padding-bottom: var(--s-5); }
   .journey li:not(:last-child)::before { content: ''; position: absolute; left: 17px; top: 40px; bottom: 4px; width: 2px; background: var(--border); }

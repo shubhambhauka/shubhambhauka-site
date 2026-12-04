@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import TravelMap from '../components/sections/TravelMap.astro';
+import { places } from '../data/travel';
+
+const groups = [
+  { status: 'home', title: 'Home' },
+  { status: 'visited', title: 'Been there' },
+  { status: 'planned', title: 'Up next' },
+] as const;
+const countries = new Set(places.filter((p) => p.status !== 'planned').map((p) => p.country)).size;
+const cities = places.filter((p) => p.status !== 'planned').length;
+---
+
+<BaseLayout title="Travel map" description="A growing map of the places Shubham Bhauka has lived, visited and plans to explore.">
+  <Section>
+    <div class="narrow">
+      <span class="eyebrow">Travel</span>
+      <h1>Places that shaped how I think</h1>
+      <p class="lead">Every trip changes the lens a little. This map grows as I go. Tap a pin to see the story.</p>
+      <p class="stats"><strong>{cities}</strong> places · <strong>{countries}</strong> {countries === 1 ? 'country' : 'countries'}</p>
+    </div>
+    <TravelMap places={places} />
+  </Section>
+
+  <Section tone="soft">
+    <div class="groups">
+      {groups.map((g) => {
+        const list = places.filter((p) => p.status === g.status);
+        return (
+          <div>
+            <h2>{g.title}</h2>
+            {list.length ? (
+              <ul class="places">
+                {list.map((p) => (
+                  <li id={`place-${p.id}`}>
+                    <span class="pname">{p.name}</span>
+                    <span class="pmeta">{p.country}{p.when ? ` · ${p.when}` : ''}</span>
+                    {p.note && <span class="pnote">{p.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="muted">Coming soon.</p>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .stats { color: var(--text-muted); margin-bottom: var(--s-5); }
+  .stats strong { color: var(--accent); font-size: var(--fs-lg); }
+  .groups { display: grid; gap: var(--s-6); }
+  @media (min-width: 48rem) { .groups { grid-template-columns: repeat(3, 1fr); } }
+  .groups h2 { font-size: var(--fs-xl); }
+  .places { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+  .places li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s-3) var(--s-4); display: flex; flex-direction: column; scroll-margin-top: calc(var(--header-h) + 16px); }
+  .places li:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .pname { font-weight: 700; }
+  .pmeta { font-size: var(--fs-sm); color: var(--text-muted); }
+  .pnote { font-size: var(--fs-sm); margin-top: var(--s-1); }
+</style>

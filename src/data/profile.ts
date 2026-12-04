@@ -25,8 +25,9 @@ export const profile = {
 
   longBio: [
     "I'm Shubham Bhauka, a 29-year-old Chartered Accountant. I grew up in Jamshedpur and now call Bengaluru home.",
-    "My work lives in numbers, finance and taxation, but my curiosity doesn't stop there. I follow the equity markets closely, and I read economics and politics to understand why the numbers move the way they do. I like connecting the dots between policy, markets and the everyday money decisions we all make.",
-    "Outside of that, I travel whenever I can, take my fitness seriously, and spend a good amount of time on spirituality and the bigger questions. I'm happiest when I'm learning something new, or deep in a conversation that changes how I see things.",
+    "My work has taken me across a wide range: implementation and project management, financial markets and investing, taxation (GST and tax planning), corporate and MCA work such as setting up companies and LLPs, management consulting, and helping people through IEPF share refunds. Each one taught me something different about how money, businesses and rules really work.",
+    "My curiosity doesn't stop at work. I follow the equity markets closely, and I read economics and politics to understand why the numbers move the way they do. I like connecting the dots between policy, markets and the everyday money decisions we all make.",
+    "Outside of that, I train at the gym and practise calisthenics, and I travel whenever I can. I'm slowly mapping every place I've been on this site. Spirituality, for me, is a practice: a way of thinking and a mindset more than a ritual. People are often surprised by how broad my interests are, and by my slightly unusual taste in things. These days I'm learning, honestly, a bit of everything, and I'm happiest deep in a conversation that changes how I see things.",
     "This site is where I'm building that in public: writing down what I learn, sharing honest opinions, and slowly building a community of people who like to think things through. If that sounds like you, say hello.",
   ],
 
@@ -38,6 +39,17 @@ export const profile = {
     { label: 'Writing on money & markets', icon: 'pen' as IconName },
   ],
 
+  // Areas of work experience (About page). Describes experience; not an offer of services.
+  expertise: [
+    'Implementation & project management',
+    'Financial markets & investing',
+    'GST',
+    'Tax planning',
+    'Company & LLP incorporation (MCA)',
+    'Management consulting',
+    'IEPF share refunds',
+  ],
+
   // "What I think about" — shown on Home (first 4) and About (all).
   interests: [
     { title: 'Finance', icon: 'coins', blurb: 'How money really works, for people and for businesses.' },
@@ -45,29 +57,20 @@ export const profile = {
     { title: 'Equity markets', icon: 'trending', blurb: 'Following businesses, cycles and the psychology of investing.' },
     { title: 'Economics', icon: 'chart', blurb: 'The big forces behind prices, jobs, growth and policy.' },
     { title: 'Politics', icon: 'landmark', blurb: 'Policy, power and how decisions in Delhi reach our wallets.' },
-    { title: 'Travelling', icon: 'plane', blurb: 'New places, new people, and coming back with a wider lens.' },
-    { title: 'Spirituality', icon: 'sparkles', blurb: 'The inner work: stillness, meaning and the bigger questions.' },
-    { title: 'Fitness', icon: 'dumbbell', blurb: 'Training the body as seriously as the mind.' },
-    { title: 'Learning', icon: 'book', blurb: 'Always a beginner at something. Books, courses, rabbit holes.' },
+    { title: 'Travelling', icon: 'plane', blurb: 'New places, new people, and a growing map of where I have been.' },
+    { title: 'Spirituality', icon: 'sparkles', blurb: 'A practice of thinking, reflection and mindset.' },
+    { title: 'Fitness', icon: 'dumbbell', blurb: 'Gym and calisthenics. Training the body as seriously as the mind.' },
+    { title: 'Learning', icon: 'book', blurb: 'Learning a bit of everything, always a beginner at something.' },
     { title: 'Deep conversations', icon: 'chat', blurb: 'Long, honest talks that change how I see things.' },
   ] as { title: string; icon: IconName; blurb: string }[],
 
   // About page timeline. No dates on purpose; add them if you like.
   journey: [
     { title: 'Jamshedpur', text: 'Grew up in the steel city, where I first got curious about how businesses and money work.' },
-    { title: 'Chartered Accountancy', text: 'Qualified as a Chartered Accountant. Years of discipline that taught me to read numbers and the stories behind them.' },
+    { title: 'Chartered Accountancy', text: 'Qualified as a Chartered Accountant, then built experience across implementation, markets, taxation and corporate law.' },
     { title: 'Bengaluru', text: 'Moved to Bengaluru, where I live and work today.' },
     { title: 'Building in public', text: 'Started this site to write, share what I learn and build a community of curious people.' },
   ],
-
-  // [FILL] "Now" section — what I'm currently learning / reading / thinking about.
-  // These are starters; replace them with your real ones.
-  now: {
-    updated: '2026-12',
-    learning: 'Something new this month. [Replace me]',
-    reading: 'The book on my bedside table. [Replace me]',
-    thinking: 'A question I keep coming back to. [Replace me]',
-  },
 };
 
 export type Profile = typeof profile;

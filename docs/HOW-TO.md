@@ -19,7 +19,6 @@ All placeholders are marked `[FILL]`. Search the repo for `[FILL]`.
 | Community invite link, newsletter link | `src/data/socials.ts` → `community` |
 | Profile photo | Save a square photo as `src/assets/images/profile.jpg`, then set `hasPhoto: true` in `src/data/profile.ts` |
 | Employer / practice (optional) | `src/data/profile.ts` → `employer` |
-| "Now" section | `src/data/profile.ts` → `now` |
 | Analytics (optional) | `src/data/site.config.ts` → `analytics` |
 
 A link with an empty URL is hidden everywhere automatically. Fill it in and it appears on the link page, the social icons, the footer and the vCard.
@@ -100,4 +99,15 @@ Edit `src/styles/tokens.css` only.
 
 ## Update my bio
 
-Edit `src/data/profile.ts`: `tagline`, `shortBio` (Home and link previews), `longBio` (About page paragraphs), `credentials`, `interests`, `journey`.
+Edit `src/data/profile.ts`: `tagline`, `shortBio` (Home and link previews), `longBio` (About page paragraphs), `credentials`, `expertise` (work areas on About), `interests`, `journey`.
+
+## Add a place to the travel map
+
+Add one line to `src/data/travel.ts`:
+
+```ts
+{ id: 'goa', name: 'Goa', country: 'India', lat: 15.2993, lon: 74.124, status: 'visited', when: '2022', note: 'First solo trip' },
+```
+
+`status` is `home`, `visited` or `planned`. Get lat/lon by right-clicking the place in Google Maps.
+The maps deliberately show land and coastlines only, with no country borders (map datasets don't match India's official boundaries). Keep it that way.

@@ -18,6 +18,7 @@ export const site = {
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about/' },
     { label: 'Writing', href: '/writing/' },
+    { label: 'Travel', href: '/travel/' },
     { label: 'Community', href: '/community/' },
     { label: 'Links', href: '/contact/' },
   ],

@@ -1,0 +1,74 @@
+---
+// Static SVG travel map with India / World tabs (CSS only, no JS). Pins link to list entries.
+// Props: places (from data/travel.ts).
+import type { Place } from '../../data/travel';
+import { worldMap, indiaMap, type MapView } from '../../lib/geo';
+
+interface Props { places: Place[] }
+const { places } = Astro.props;
+const views: { id: string; label: string; map: MapView }[] = [
+  { id: 'india', label: 'India', map: indiaMap(places) },
+  { id: 'world', label: 'World', map: worldMap(places) },
+];
+---
+
+<div class="tmap">
+  <div class="tabs" role="radiogroup" aria-label="Map view">
+    {views.map((v, i) => (
+      <>
+        <input type="radio" name="tmap-view" id={`tv-${v.id}`} checked={i === 0} class="visually-hidden" />
+        <label for={`tv-${v.id}`}>{v.label}</label>
+      </>
+    ))}
+    {views.map((v) => (
+      <figure class={`view view-${v.id}`}>
+        <svg viewBox={`0 0 ${v.map.width} ${v.map.height}`} role="img" aria-label={`${v.label} map of places I have been`}>
+          {v.map.countries.map((c) => <path d={c.d} class:list={['land', { visited: c.visited }]} />)}
+          {v.map.pins.map((p) => (
+            <a href={`#place-${p.id}`} class={`pin ${p.status}`}>
+              <title>{p.name}{p.when ? ` (${p.when})` : ''}</title>
+              <circle cx={p.x} cy={p.y} r={v.id === 'world' ? 9 : 14} class="halo" />
+              <circle cx={p.x} cy={p.y} r={v.id === 'world' ? 4.5 : 7} class="dot" />
+            </a>
+          ))}
+        </svg>
+      </figure>
+    ))}
+  </div>
+  <ul class="legend">
+    <li><span class="sw home"></span>Home</li>
+    <li><span class="sw visited"></span>Visited</li>
+    <li><span class="sw planned"></span>Planned</li>
+  </ul>
+</div>
+
+<style>
+  .tabs { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  label {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4);
+    border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--surface);
+    font-weight: 600; font-size: var(--fs-sm); cursor: pointer;
+  }
+  input:checked + label { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .view { display: none; width: 100%; margin: var(--s-3) 0 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  #tv-india:checked ~ .view-india, #tv-world:checked ~ .view-world { display: block; }
+  .view-india { max-width: 34rem; }
+  svg { display: block; width: 100%; height: auto; }
+  .view { background: var(--bg); }
+  /* Land and coastline only, no political borders (see lib/geo.ts). */
+  .land { fill: var(--accent); fill-opacity: 0.1; stroke: var(--accent); stroke-opacity: 0.45; stroke-width: 0.8; }
+  .land.visited { fill: var(--accent); fill-opacity: 0.16; stroke: var(--accent); stroke-opacity: 0.7; stroke-width: 1.2; }
+  .pin .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+  .pin .halo { fill: var(--accent); opacity: 0.18; }
+  .pin.home .dot { fill: #d97706; }
+  .pin.home .halo { fill: #d97706; }
+  .pin.planned .dot { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 3 2; }
+  .pin.planned .halo { opacity: 0; }
+  .pin:hover .halo, .pin:focus .halo { opacity: 0.35; }
+  .legend { list-style: none; display: flex; gap: var(--s-4); padding: 0; margin: var(--s-3) 0 0; font-size: var(--fs-sm); color: var(--text-muted); }
+  .legend li { display: flex; align-items: center; gap: var(--s-2); }
+  .sw { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .sw.home { background: #d97706; }
+  .sw.planned { background: transparent; border: 2px dashed var(--accent); }
+</style>
