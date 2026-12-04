@@ -36,6 +36,7 @@ New shells may not have Node/Git/gh on PATH; refresh first:
 ## Status
 - 2026-12-04: deployed. GitHub repo: https://github.com/shubhambhauka/shubhambhauka-site (public, Pages via Actions, custom domain set).
   Hostinger DNS: @ → GitHub's 4 A + 4 AAAA records, www CNAME → shubhambhauka.github.io. This replaced Hostinger Website Builder's "coming soon" placeholder (ALIAS @, CNAME www); backup in backups/ (gitignored). Zone had no MX/TXT records.
+- 2026-12-04: HTTPS certificate approved (expires 2027-03-04, GitHub auto-renews) and HTTPS enforced. www redirects to apex. Tip: if a cert ever stalls, remove and re-add the custom domain once via the Pages API (don't re-PUT it repeatedly).
 - 2026-12-04: added Instagram/YouTube/X (@shubhambhauka), WhatsApp channel, GoatCounter analytics (code "shubhambhauka").
 - 2026-12-04: photos added (profile.jpg = colour smiling headshot; about.jpg = B/W side profile; originals in ../for-website). OG image now includes photo.
 - 2026-12-04: bio updated with work areas (profile.expertise); "Now" section removed at user's request (too much upkeep, don't re-add). Added /travel map (data in src/data/travel.ts; user will send past trips + plans over time). Maps are borderless ON PURPOSE (Indian boundary sensitivity).
