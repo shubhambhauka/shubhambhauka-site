@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Avatar from '../components/ui/Avatar.astro';
+import Button from '../components/ui/Button.astro';
+import InterestsGrid from '../components/sections/InterestsGrid.astro';
+import NowSection from '../components/sections/NowSection.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout title="About" description={profile.shortBio}>
+  <Section>
+    <div class="top">
+      <Avatar size={120} />
+      <div>
+        <span class="eyebrow">About</span>
+        <h1>Hi, I'm {profile.firstName}.</h1>
+        <p class="role">{profile.role} · {profile.city}{profile.employer && ` · ${profile.employer}`}</p>
+      </div>
+    </div>
+    <div class="prose">
+      {profile.longBio.map((p) => <p>{p}</p>)}
+    </div>
+  </Section>
+
+  <Section eyebrow="The journey" title={`From ${profile.hometown.split(',')[0]} to ${profile.city}`} tone="soft">
+    <ol class="journey">
+      {profile.journey.map((j, i) => (
+        <li>
+          <span class="dot" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h3>{j.title}</h3>
+            <p>{j.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section eyebrow="Interests" title="What I care about">
+    <InterestsGrid />
+  </Section>
+
+  <Section eyebrow="Now" title="Currently" tone="soft">
+    <NowSection />
+  </Section>
+
+  <Section>
+    <div class="row">
+      <Button href="/contact/" icon="arrow">Find me online</Button>
+      <Button href="/writing/" variant="secondary">Read my writing</Button>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .top { display: flex; flex-direction: column; gap: var(--s-4); margin-bottom: var(--s-5); }
+  @media (min-width: 40rem) { .top { flex-direction: row; align-items: center; gap: var(--s-5); } }
+  .top h1 { margin-bottom: var(--s-1); }
+  .role { color: var(--accent); font-weight: 600; margin: 0; }
+  .prose p:first-child { font-size: var(--fs-lg); }
+  .journey { list-style: none; margin: 0; padding: 0; max-width: var(--measure); }
+  .journey li { display: flex; gap: var(--s-4); position: relative; padding-bottom: var(--s-5); }
+  .journey li:not(:last-child)::before { content: ''; position: absolute; left: 17px; top: 40px; bottom: 4px; width: 2px; background: var(--border); }
+  .dot { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--fs-sm); }
+  .journey h3 { margin: 4px 0 var(--s-1); }
+  .journey p { margin: 0; color: var(--text-muted); }
+</style>

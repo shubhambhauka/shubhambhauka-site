@@ -1,0 +1,28 @@
+---
+// Grid of interest cards (from profile.interests). Props: limit (show first N).
+import Icon from '../ui/Icon.astro';
+import { profile } from '../../data/profile';
+interface Props { limit?: number }
+const { limit } = Astro.props;
+const items = limit ? profile.interests.slice(0, limit) : profile.interests;
+---
+
+<ul class="interests">
+  {items.map((i) => (
+    <li>
+      <span class="ico"><Icon name={i.icon} size={22} /></span>
+      <h3>{i.title}</h3>
+      <p>{i.blurb}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .interests { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 48rem) { .interests { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); } }
+  @media (min-width: 64rem) { .interests { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s-4); }
+  .ico { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 12px; background: var(--accent-soft); color: var(--accent); margin-bottom: var(--s-3); }
+  h3 { font-family: var(--font-sans); font-size: 1rem; margin-bottom: var(--s-1); }
+  p { font-size: var(--fs-sm); color: var(--text-muted); margin: 0; line-height: 1.5; }
+</style>

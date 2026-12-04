@@ -1,0 +1,72 @@
+---
+// Compact sticky top bar: name, desktop nav, theme toggle, mobile menu. No props.
+import { site } from '../../data/site.config';
+import MobileMenu from './MobileMenu.astro';
+import ThemeToggle from '../ui/ThemeToggle.astro';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="header">
+  <div class="container bar">
+    <a class="brand" href="/">{site.name}</a>
+    <nav class="desk" aria-label="Main">
+      {site.nav.filter((n) => n.href !== '/').map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <div class="actions">
+      <ThemeToggle />
+      <MobileMenu />
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    /* Solid on purpose: backdrop-filter would trap the fixed mobile menu inside the header. */
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding-top: env(safe-area-inset-top);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    height: var(--header-h);
+  }
+  .brand {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    position: relative;
+    z-index: 60;
+  }
+  .desk { display: none; }
+  @media (min-width: 48rem) {
+    .desk { display: flex; gap: var(--s-1); margin-left: auto; }
+    .desk a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 var(--s-3);
+      border-radius: var(--radius-pill);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+    }
+    .desk a:hover { color: var(--text); background: var(--surface-2); }
+    .desk a[aria-current='page'] { color: var(--accent); }
+  }
+  .actions { display: flex; align-items: center; position: relative; z-index: 60; }
+</style>

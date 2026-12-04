@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tag from '../../components/ui/Tag.astro';
+import Button from '../../components/ui/Button.astro';
+import { render } from 'astro:content';
+import { getPosts, formatDate, readingTime, type Post } from '../../lib/posts';
+import { site } from '../../data/site.config';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const { title, description, date, tags, sample } = post.data;
+---
+
+<BaseLayout title={title} description={description} type="article" noindex={sample}>
+  <article class="container post">
+    <a class="back" href="/writing/">← All writing</a>
+    {sample && (
+      <p class="notice"><strong>Sample post.</strong> This is placeholder content to show the layout. Replace or delete it in <code>src/content/writing/</code>.</p>
+    )}
+    <header>
+      <p class="meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time> · {readingTime(post.body)} min read
+      </p>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      {tags.length > 0 && <div class="row tags">{tags.map((t) => <Tag>{t}</Tag>)}</div>}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <aside class="foot">
+      <p class="muted small">{site.footerNote}</p>
+      <div class="row">
+        <Button href="/community/" icon="arrow">Join the conversation</Button>
+        <Button href="/writing/" variant="secondary">More writing</Button>
+      </div>
+    </aside>
+  </article>
+</BaseLayout>
+
+<style>
+  .post { max-width: calc(var(--measure) + 4rem); padding-top: var(--s-5); padding-bottom: var(--s-6); }
+  .back { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; font-weight: 600; font-size: var(--fs-sm); margin-bottom: var(--s-3); }
+  header { margin-bottom: var(--s-6); }
+  .meta { font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: var(--s-2); }
+  h1 { font-size: var(--fs-2xl); }
+  .tags { gap: var(--s-2); }
+  .foot { border-top: 1px solid var(--border); margin-top: var(--s-7); padding-top: var(--s-5); }
+  .small { font-size: var(--fs-sm); }
+</style>

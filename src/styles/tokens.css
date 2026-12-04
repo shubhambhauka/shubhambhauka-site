@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Design tokens. Change the theme here and only here.
+   Colours · type · spacing · radius · shadows. Light + dark.
+   ========================================================================== */
+
+:root {
+  /* Colour — light */
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --surface-2: #f2f0ea;
+  --text: #16191d;
+  --text-muted: #5b616b;
+  --border: #e4e1d8;
+  --accent: #1f4fa8;          /* the ONE accent colour (deep ink blue) */
+  --accent-strong: #173d84;
+  --accent-soft: #e7eefb;
+  --on-accent: #ffffff;
+  --footer-bg: #11161f;
+  --footer-text: #c9ced8;
+  --focus: #1f4fa8;
+
+  /* Type — system fonts only: zero downloads, instant render */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Noto Serif', serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fs-xs: 0.8125rem;   /* 13 */
+  --fs-sm: 0.9375rem;   /* 15 */
+  --fs-base: 1.0625rem; /* 17 */
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+  --fs-3xl: clamp(2.25rem, 1.7rem + 2.8vw, 3.5rem);
+  --lh-tight: 1.15;
+  --lh-body: 1.65;
+
+  /* Spacing (4px scale) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 6px 20px -8px rgba(16, 24, 40, 0.12);
+
+  --container: 68rem;
+  --measure: 40rem;
+  --tap: 48px;
+  --header-h: 60px;
+
+  color-scheme: light;
+}
+
+/* Dark — follows the OS unless the visitor picked a theme with the toggle */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0f1216;
+    --surface: #171b21;
+    --surface-2: #1d222a;
+    --text: #eceef1;
+    --text-muted: #a0a7b2;
+    --border: #2a3039;
+    --accent: #8fb3ff;
+    --accent-strong: #b3cbff;
+    --accent-soft: #1b2638;
+    --on-accent: #0c1424;
+    --footer-bg: #0a0d10;
+    --footer-text: #a0a7b2;
+    --focus: #8fb3ff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0f1216;
+  --surface: #171b21;
+  --surface-2: #1d222a;
+  --text: #eceef1;
+  --text-muted: #a0a7b2;
+  --border: #2a3039;
+  --accent: #8fb3ff;
+  --accent-strong: #b3cbff;
+  --accent-soft: #1b2638;
+  --on-accent: #0c1424;
+  --footer-bg: #0a0d10;
+  --footer-text: #a0a7b2;
+  --focus: #8fb3ff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}

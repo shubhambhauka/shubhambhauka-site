@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import { community, socials } from '../data/socials';
+
+const instagram = socials.find((s) => s.id === 'instagram')?.url;
+const expect = [
+  { icon: 'chat' as const, title: 'Real conversations', text: 'Thoughtful discussions on finance, tax, markets, economics and policy. Questions welcome, egos not.' },
+  { icon: 'book' as const, title: 'Shared learning', text: 'Books, articles and ideas worth your time, shared by people who actually read them.' },
+  { icon: 'sparkles' as const, title: 'The human side', text: 'Travel, fitness, spirituality and the bigger questions. Life is more than a portfolio.' },
+  { icon: 'users' as const, title: 'Good people', text: 'A small, kind, curious group. Quality over size, always.' },
+];
+---
+
+<BaseLayout title="Community" description="A community for curious people who enjoy money, markets, economics and deep conversations.">
+  <Section>
+    <div class="narrow">
+      <span class="eyebrow">Community</span>
+      <h1>A place for people who like to <span class="em">think things through</span>.</h1>
+      <p class="lead">The best things I've learnt came from long conversations with curious people. I'm building a small community to have more of them, about money, markets, economics, and life beyond the numbers.</p>
+    </div>
+  </Section>
+
+  <Section eyebrow="What to expect" title="What you'll find inside" tone="soft">
+    <ul class="grid grid-2 list">
+      {expect.map((e) => (
+        <li>
+          <span class="ico"><Icon name={e.icon} size={22} /></span>
+          <h3>{e.title}</h3>
+          <p>{e.text}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section eyebrow="Ground rules" title="What it isn't">
+    <ul class="prose rules">
+      <li>Not a tips group. No stock recommendations, no "buy/sell" calls, no guaranteed returns.</li>
+      <li>Not a place for professional advice. For your own tax or investment decisions, speak to a registered professional.</li>
+      <li>Not noisy. No spam, no forwards, no selling.</li>
+    </ul>
+  </Section>
+
+  <Section tone="soft">
+    <div class="narrow join">
+      <h2>How to join</h2>
+      {community.joinUrl ? (
+        <>
+          <p>Tap below to join on {community.platform}. Say hi and tell us what you're curious about.</p>
+          <Button href={community.joinUrl} icon="arrow" block>Join the community</Button>
+        </>
+      ) : (
+        <>
+          <p>The community is opening soon. Follow along so you don't miss the invite.</p>
+          {instagram ? <Button href={instagram} icon="instagram" block>Follow on Instagram</Button> : <Button href="/contact/" icon="arrow" block>Find me online</Button>}
+        </>
+      )}
+      {community.newsletterUrl && (
+        <Button href={community.newsletterUrl} variant="secondary" icon="newspaper" block>Get the newsletter</Button>
+      )}
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s-5); }
+  .list p { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); }
+  .ico { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 12px; background: var(--accent-soft); color: var(--accent); margin-bottom: var(--s-3); }
+  .rules li { margin-bottom: var(--s-3); }
+  .join :global(.btn) { margin-top: var(--s-3); }
+</style>

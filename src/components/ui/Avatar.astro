@@ -1,0 +1,59 @@
+---
+// Profile picture. Uses src/assets/images/profile.jpg when profile.hasPhoto is true,
+// otherwise a monogram. Props: size (px), eager (load immediately; use above the fold).
+import { Picture } from 'astro:assets';
+import { profile } from '../../data/profile';
+
+interface Props {
+  size?: number;
+  eager?: boolean;
+}
+const { size = 112, eager = true } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/images/profile.{jpg,jpeg,png,webp}');
+const loader = Object.values(images)[0];
+const photo = profile.hasPhoto && loader ? (await loader()).default : null;
+---
+
+<div class="avatar" style={`--size:${size}px`}>
+  {photo ? (
+    <Picture
+      src={photo}
+      alt={profile.name}
+      width={size}
+      height={size}
+      widths={[size, size * 2, size * 3]}
+      sizes={`${size}px`}
+      formats={['avif', 'webp']}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+    />
+  ) : (
+    <span class="mono" role="img" aria-label={profile.name}>{profile.initials}</span>
+  )}
+</div>
+
+<style>
+  .avatar {
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    overflow: hidden;
+    flex: none;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--border);
+  }
+  .avatar :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .mono {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: calc(var(--size) * 0.38);
+    color: var(--on-accent);
+    letter-spacing: 0.02em;
+  }
+</style>

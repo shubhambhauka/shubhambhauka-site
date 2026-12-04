@@ -1,0 +1,47 @@
+---
+// Link styled as a button. Props: href, variant ('primary' | 'secondary' | 'ghost'), icon, block (full width).
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  icon?: IconName;
+  block?: boolean;
+}
+const { href, variant = 'primary', icon, block = false } = Astro.props;
+const external = /^https?:/.test(href);
+---
+
+<a
+  class:list={['btn', variant, { block }]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+>
+  <slot />
+  {icon && <Icon name={icon} size={18} />}
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    min-height: var(--tap);
+    padding: 0 var(--s-5);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .primary { background: var(--accent); color: var(--on-accent); }
+  .primary:hover { background: var(--accent-strong); color: var(--on-accent); }
+  .secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .ghost { color: var(--accent); padding: 0 var(--s-2); }
+  .block { display: flex; width: 100%; }
+</style>

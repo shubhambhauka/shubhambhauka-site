@@ -1,0 +1,30 @@
+---
+// Stripped-down layout for the link-in-bio page: no header/footer chrome.
+// Props: same as Head.
+import Head from '../components/layout/Head.astro';
+import { site } from '../data/site.config';
+
+type Props = import('../components/layout/Head.astro').Props;
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <Head {...props} />
+  </head>
+  <body class="links-body">
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  .links-body {
+    background:
+      radial-gradient(120% 60% at 50% 0%, var(--accent-soft) 0%, transparent 70%),
+      var(--bg);
+    background-attachment: scroll;
+  }
+</style>

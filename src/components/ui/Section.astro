@@ -1,0 +1,32 @@
+---
+// Page section with optional eyebrow, title and intro. Props: id, eyebrow, title, intro, tone ('default' | 'soft').
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  tone?: 'default' | 'soft';
+}
+const { id, eyebrow, title, intro, tone = 'default' } = Astro.props;
+---
+
+<section id={id} class:list={['section', tone]}>
+  <div class="container">
+    {(eyebrow || title || intro) && (
+      <header class="head">
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        {title && <h2>{title}</h2>}
+        {intro && <p class="lead">{intro}</p>}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section { padding: var(--s-7) 0; }
+  @media (min-width: 48rem) { .section { padding: var(--s-8) 0; } }
+  .soft { background: var(--surface-2); }
+  .head { max-width: var(--measure); margin-bottom: var(--s-5); }
+  .head .lead { margin-bottom: 0; }
+</style>

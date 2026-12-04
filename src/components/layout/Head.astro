@@ -1,0 +1,82 @@
+---
+// <head> contents shared by both layouts: SEO, Open Graph, icons, theme bootstrap, analytics.
+// Props: title, description, image (absolute or root path), noindex, canonical (path), type.
+import { site } from '../../data/site.config';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import '../../styles/utilities.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  canonical?: string;
+  type?: 'website' | 'article';
+}
+const {
+  title,
+  description = site.description,
+  image = site.ogImage,
+  noindex = false,
+  canonical,
+  type = 'website',
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${site.name}` : site.title;
+const canonicalUrl = new URL(canonical ?? Astro.url.pathname, site.url).href;
+const imageUrl = new URL(image, site.url).href;
+const { analytics } = site;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<meta name="theme-color" content={site.themeColor.light} media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content={site.themeColor.dark} media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+<meta name="format-detection" content="telephone=no" />
+
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name}, Chartered Accountant`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+{/* Apply saved theme before first paint (no flash). Wrapped in try for strict in-app browsers. */}
+<script is:inline>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+
+{analytics.enabled && analytics.goatcounterCode && (
+  <script
+    is:inline
+    async
+    data-goatcounter={`https://${analytics.goatcounterCode}.goatcounter.com/count`}
+    src="//gc.zgo.at/count.js"
+  />
+)}

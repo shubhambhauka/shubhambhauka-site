@@ -1,0 +1,42 @@
+---
+// Shares the page via the Web Share API; falls back to copying the link. Props: url, title.
+import Icon from '../ui/Icon.astro';
+interface Props { url: string; title: string }
+const { url, title } = Astro.props;
+---
+
+<button class="pill" type="button" data-share data-url={url} data-title={title}>
+  <Icon name="share" size={18} />
+  <span data-share-label>Share this page</span>
+</button>
+
+<script is:inline>
+  (function () {
+    var b = document.querySelector('[data-share]');
+    if (!b) return;
+    var label = b.querySelector('[data-share-label]');
+    function flash(t) {
+      var old = label.textContent;
+      label.textContent = t;
+      setTimeout(function () { label.textContent = old; }, 2000);
+    }
+    function copy(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function () { flash('Link copied'); });
+      }
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); flash('Link copied'); } catch (e) { prompt('Copy this link:', text); }
+      document.body.removeChild(ta);
+    }
+    b.addEventListener('click', function () {
+      var url = b.getAttribute('data-url'), title = b.getAttribute('data-title');
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).catch(function () {});
+      } else {
+        copy(url);
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,39 @@
+---
+// Home hero: avatar, name, role line, headline, short bio, two CTAs. No props (reads profile).
+import Avatar from '../ui/Avatar.astro';
+import Button from '../ui/Button.astro';
+import { profile } from '../../data/profile';
+---
+
+<section class="hero">
+  <div class="container inner">
+    <div class="who">
+      <Avatar size={88} />
+      <div>
+        <p class="name">{profile.name}</p>
+        <p class="role">{profile.role} · {profile.city}</p>
+      </div>
+    </div>
+    <h1>Making sense of <span class="em">money, markets</span> and the ideas behind them.</h1>
+    <p class="lead">{profile.shortBio}</p>
+    <div class="row cta">
+      <Button href="/writing/" icon="arrow">Read my writing</Button>
+      <Button href="/community/" variant="secondary">Join the community</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding: var(--s-6) 0 var(--s-6); }
+  @media (min-width: 48rem) { .hero { padding: var(--s-8) 0 var(--s-7); } }
+  .inner { max-width: 52rem; margin-left: 0; }
+  @media (min-width: 68rem) { .inner { margin-left: auto; } }
+  .who { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-5); }
+  .name { font-weight: 700; margin: 0; font-size: var(--fs-lg); }
+  .role { margin: 0; color: var(--accent); font-weight: 600; font-size: var(--fs-sm); }
+  h1 { margin-bottom: var(--s-4); }
+  .lead { max-width: 38rem; }
+  .cta { margin-top: var(--s-5); }
+  .cta :global(.btn) { flex: 1 1 auto; }
+  @media (min-width: 30rem) { .cta :global(.btn) { flex: 0 0 auto; } }
+</style>

@@ -1,0 +1,47 @@
+---
+// Light/dark toggle button. No props. Persists choice in localStorage.
+import Icon from './Icon.astro';
+---
+
+<button class="theme-toggle" type="button" aria-label="Switch light or dark theme" data-theme-toggle>
+  <span class="t-sun"><Icon name="sun" /></span>
+  <span class="t-moon"><Icon name="moon" /></span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text);
+  }
+  .theme-toggle:hover { background: var(--surface-2); }
+  .t-sun { display: none; }
+  :global(:root[data-theme='dark']) .t-sun { display: inline; }
+  :global(:root[data-theme='dark']) .t-moon { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .t-sun { display: inline; }
+    :global(:root:not([data-theme='light'])) .t-moon { display: none; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var btns = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        var root = document.documentElement;
+        var cur = root.getAttribute('data-theme');
+        if (!cur) cur = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    }
+  })();
+</script>

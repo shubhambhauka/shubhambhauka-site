@@ -1,0 +1,49 @@
+---
+// List of posts as cards. Props: posts, limit.
+import Tag from '../ui/Tag.astro';
+import { postUrl, formatDate, readingTime, type Post } from '../../lib/posts';
+interface Props { posts: Post[]; limit?: number }
+const { posts, limit } = Astro.props;
+const list = limit ? posts.slice(0, limit) : posts;
+---
+
+{list.length === 0 ? (
+  <p class="muted">First posts coming soon.</p>
+) : (
+  <ul class="posts">
+    {list.map((p) => (
+      <li>
+        <a href={postUrl(p)}>
+          <span class="meta">
+            <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{readingTime(p.body)} min read</span>
+            {p.data.sample && <Tag tone="accent">Sample</Tag>}
+          </span>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .posts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+  @media (min-width: 48rem) { .posts { grid-template-columns: repeat(2, 1fr); gap: var(--s-4); } }
+  a {
+    display: block;
+    height: 100%;
+    padding: var(--s-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+  }
+  a:hover { border-color: var(--accent); color: var(--text); }
+  a:hover h3 { color: var(--accent); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: var(--fs-xs); color: var(--text-muted); margin-bottom: var(--s-2); }
+  h3 { font-size: var(--fs-lg); margin-bottom: var(--s-2); }
+  p { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); }
+</style>

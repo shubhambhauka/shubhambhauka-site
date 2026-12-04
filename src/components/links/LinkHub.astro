@@ -1,0 +1,86 @@
+---
+// The whole link-in-bio page body (used by /contact and /links). No props.
+import Avatar from '../ui/Avatar.astro';
+import ThemeToggle from '../ui/ThemeToggle.astro';
+import SocialRow from './SocialRow.astro';
+import LinkButton from './LinkButton.astro';
+import SaveContactButton from './SaveContactButton.astro';
+import ShareButton from './ShareButton.astro';
+import { profile } from '../../data/profile';
+import { site } from '../../data/site.config';
+import { getActiveLinks, missingLinks } from '../../lib/links';
+
+const items = await getActiveLinks();
+const featured = items.filter((l) => l.featured);
+const rest = items.filter((l) => !l.featured);
+
+const missing = missingLinks();
+if (missing.length) console.warn(`[links] Hidden until filled in socials.ts: ${missing.join(', ')}`);
+---
+
+<div class="hub">
+  <div class="tools"><ThemeToggle /></div>
+
+  <header class="intro">
+    <Avatar size={104} />
+    <h1>{profile.name}</h1>
+    <p class="role">{profile.role} · {profile.city}</p>
+    <p class="tagline">{profile.tagline}</p>
+    <SocialRow includeContact />
+  </header>
+
+  <ul class="list">
+    {[...featured, ...rest].map((item) => (
+      <li><LinkButton item={item} /></li>
+    ))}
+  </ul>
+
+  <div class="actions">
+    <SaveContactButton />
+    <ShareButton url={`${site.url}/contact/`} title={`${profile.name} · links`} />
+  </div>
+
+  <p class="fine">
+    Opinions are my own and for education only, not advice. <a href="/disclaimer/">Disclaimer</a>
+  </p>
+</div>
+
+<style>
+  .hub {
+    width: 100%;
+    max-width: 30rem;
+    margin: 0 auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(var(--s-6), env(safe-area-inset-top)) max(var(--s-4), env(safe-area-inset-right))
+      max(var(--s-6), env(safe-area-inset-bottom)) max(var(--s-4), env(safe-area-inset-left));
+    position: relative;
+  }
+  .tools { position: absolute; top: max(var(--s-2), env(safe-area-inset-top)); right: var(--s-2); }
+  .intro { text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: var(--s-5); }
+  .intro :global(.avatar) { margin-bottom: var(--s-4); }
+  h1 { font-size: 1.75rem; margin-bottom: var(--s-1); }
+  .role { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); margin-bottom: var(--s-2); }
+  .tagline { color: var(--text-muted); margin-bottom: var(--s-4); max-width: 24rem; }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+  .actions { display: flex; gap: var(--s-2); margin-top: var(--s-5); }
+  .actions > :global(*) { flex: 1; }
+  .hub :global(.pill) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    min-height: var(--tap);
+    padding: 0 var(--s-3);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .hub :global(.pill:hover) { border-color: var(--accent); color: var(--accent); }
+  .fine { text-align: center; font-size: var(--fs-xs); color: var(--text-muted); margin-top: var(--s-6); }
+  .fine a { color: inherit; }
+</style>

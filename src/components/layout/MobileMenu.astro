@@ -1,0 +1,81 @@
+---
+// Full-screen mobile menu built on <details> (works with no JS). Hidden on desktop.
+// Reads nav from site.config.ts. No props.
+import { site } from '../../data/site.config';
+import Icon from '../ui/Icon.astro';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<details class="mmenu" data-mmenu>
+  <summary aria-label="Open menu">
+    <span class="open"><Icon name="menu" size={24} /></span>
+    <span class="shut"><Icon name="close" size={24} /></span>
+  </summary>
+  <nav class="panel" aria-label="Mobile">
+    <ul>
+      {site.nav.map((item) => (
+        <li>
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</details>
+
+<style>
+  .mmenu { display: block; }
+  @media (min-width: 48rem) { .mmenu { display: none; } }
+  summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    position: relative;
+    z-index: 60;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .shut { display: none; }
+  .mmenu[open] .shut { display: inline; }
+  .mmenu[open] .open { display: none; }
+  .panel {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: var(--bg);
+    padding: calc(var(--header-h) + var(--s-5)) max(var(--s-5), env(safe-area-inset-right))
+      max(var(--s-6), env(safe-area-inset-bottom)) max(var(--s-5), env(safe-area-inset-left));
+    overflow-y: auto;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li + li { border-top: 1px solid var(--border); }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    font-family: var(--font-serif);
+    font-size: var(--fs-xl);
+    color: var(--text);
+    text-decoration: none;
+  }
+  a[aria-current='page'] { color: var(--accent); }
+</style>
+
+<script is:inline>
+  (function () {
+    var m = document.querySelector('[data-mmenu]');
+    if (!m) return;
+    m.addEventListener('toggle', function () {
+      document.documentElement.style.overflow = m.open ? 'hidden' : '';
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && m.open) m.open = false;
+    });
+  })();
+</script>

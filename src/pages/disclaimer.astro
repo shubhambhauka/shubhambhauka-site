@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import { profile } from '../data/profile';
+import { site } from '../data/site.config';
+---
+
+<BaseLayout title="Disclaimer" description="Disclaimer for content on shubhambhauka.com.">
+  <Section>
+    <div class="prose">
+      <span class="eyebrow">Legal</span>
+      <h1>Disclaimer</h1>
+      <p class="muted">Last updated: December 2026</p>
+
+      <h2>Education and opinion only</h2>
+      <p>Everything on {site.domain}, my social media and my community (articles, posts, videos, messages and links) is shared for general education and as my personal opinion. It is not professional, accounting, tax, legal or investment advice, and it is not an offer or solicitation of any service.</p>
+
+      <h2>Not investment advice</h2>
+      <p>I am not a SEBI-registered investment adviser or research analyst. Nothing here is a recommendation to buy, sell or hold any security, fund or financial product. Markets carry risk; past performance does not guarantee future results. Any stocks, companies or instruments mentioned are for illustration and discussion only.</p>
+
+      <h2>Not professional advice</h2>
+      <p>Although I am a {profile.role}, content here is general in nature and does not consider your specific situation. Tax and financial rules change often. Please consult a qualified professional before making decisions based on anything you read here.</p>
+
+      <h2>No professional relationship</h2>
+      <p>Reading this site, following me, joining the community or contacting me does not create a professional or client relationship.</p>
+
+      <h2>Accuracy</h2>
+      <p>I try to be accurate and up to date, but I make no guarantees about completeness or accuracy, and I am not liable for any loss arising from the use of this content.</p>
+
+      <h2>Views are my own</h2>
+      <p>Opinions expressed are mine alone and do not represent any employer, organisation or institution I am or have been associated with.</p>
+
+      <h2>External links</h2>
+      <p>Links to other websites are provided for convenience. I am not responsible for their content or privacy practices.</p>
+
+      <h2>Privacy</h2>
+      <p>This site sets no cookies and runs no advertising trackers. If privacy-friendly analytics are enabled, they count anonymous page views only.</p>
+    </div>
+  </Section>
+</BaseLayout>

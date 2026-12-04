@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import PostList from '../../components/sections/PostList.astro';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts();
+---
+
+<BaseLayout title="Writing" description="Notes on finance, tax, equity markets, economics and life, by Shubham Bhauka.">
+  <Section>
+    <div class="narrow">
+      <span class="eyebrow">Writing</span>
+      <h1>Notes on money, markets and meaning</h1>
+      <p class="lead">Things I'm learning and thinking about, written down so I understand them better. Opinions, not advice.</p>
+    </div>
+  </Section>
+  <Section tone="soft">
+    <PostList posts={posts} />
+  </Section>
+</BaseLayout>

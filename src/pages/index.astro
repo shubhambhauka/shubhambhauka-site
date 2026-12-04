@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import CredentialsStrip from '../components/sections/CredentialsStrip.astro';
+import InterestsGrid from '../components/sections/InterestsGrid.astro';
+import NowSection from '../components/sections/NowSection.astro';
+import PostList from '../components/sections/PostList.astro';
+import Section from '../components/ui/Section.astro';
+import Button from '../components/ui/Button.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+---
+
+<BaseLayout>
+  <Hero />
+  <CredentialsStrip />
+
+  <Section eyebrow="What I think about" title="Finance first, but curious about everything" intro="The topics I write and talk about most, and the ones that keep me up at night with a good book.">
+    <InterestsGrid limit={4} />
+    <div class="more"><Button href="/about/" variant="ghost" icon="arrow">More about me</Button></div>
+  </Section>
+
+  <Section eyebrow="Writing" title="Latest notes" tone="soft">
+    <PostList posts={posts} limit={4} />
+    <div class="more"><Button href="/writing/" variant="secondary" icon="arrow">All writing</Button></div>
+  </Section>
+
+  <Section eyebrow="Now" title="What I'm learning, reading and thinking about">
+    <NowSection />
+  </Section>
+
+  <Section tone="soft">
+    <div class="cta">
+      <span class="eyebrow">Community</span>
+      <h2>Let's think out loud, together.</h2>
+      <p class="lead">I'm building a small community for people who enjoy money, markets, economics and the occasional deep tangent. No noise, no tips, just good conversations.</p>
+      <div class="row">
+        <Button href="/community/" icon="arrow">See how to join</Button>
+        <Button href="/contact/" variant="secondary">All my links</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .more { margin-top: var(--s-5); }
+  .cta { max-width: var(--measure); }
+</style>

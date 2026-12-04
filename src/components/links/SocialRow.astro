@@ -1,0 +1,49 @@
+---
+// Row of round social icon links. Reads socials.ts (only filled ones show).
+// Props: size ('sm' | 'md'), tone ('default' | 'inverse' for dark footer).
+import { activeSocials, whatsappUrl, emailUrl } from '../../data/socials';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  size?: 'sm' | 'md';
+  tone?: 'default' | 'inverse';
+  includeContact?: boolean;
+}
+const { size = 'md', tone = 'default', includeContact = false } = Astro.props;
+const items = [
+  ...activeSocials(),
+  ...(includeContact && whatsappUrl ? [{ id: 'whatsapp', label: 'WhatsApp', icon: 'whatsapp' as const, url: whatsappUrl }] : []),
+  ...(includeContact && emailUrl ? [{ id: 'email', label: 'Email', icon: 'mail' as const, url: emailUrl }] : []),
+];
+---
+
+{items.length > 0 && (
+  <ul class:list={['socials', size, tone]}>
+    {items.map((s) => (
+      <li>
+        <a href={s.url} target={s.url.startsWith('http') ? '_blank' : undefined} rel="noopener me" aria-label={s.label} data-goatcounter-click={`social-${s.id}`}>
+          <Icon name={s.icon} size={size === 'sm' ? 18 : 20} />
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); justify-content: center; }
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: var(--radius-pill);
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: background 0.15s, color 0.15s;
+  }
+  a:hover { color: var(--accent); border-color: var(--accent); }
+  .inverse a { background: transparent; color: var(--footer-text); border-color: rgba(255, 255, 255, 0.15); }
+  .inverse a:hover { color: #fff; border-color: #fff; }
+</style>

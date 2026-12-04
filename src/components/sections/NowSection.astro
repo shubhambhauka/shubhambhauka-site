@@ -1,0 +1,30 @@
+---
+// "Currently learning / reading / thinking about" cards (from profile.now). No props.
+import Icon from '../ui/Icon.astro';
+import { profile } from '../../data/profile';
+const { now } = profile;
+const items = [
+  { k: 'Learning', v: now.learning, icon: 'lightbulb' as const },
+  { k: 'Reading', v: now.reading, icon: 'book' as const },
+  { k: 'Thinking about', v: now.thinking, icon: 'chat' as const },
+];
+---
+
+<div class="now">
+  {items.map((i) => (
+    <div class="item">
+      <span class="k"><Icon name={i.icon} size={18} /> {i.k}</span>
+      <p>{i.v}</p>
+    </div>
+  ))}
+</div>
+<p class="upd muted">Last updated {now.updated}</p>
+
+<style>
+  .now { display: grid; gap: var(--s-3); }
+  @media (min-width: 48rem) { .now { grid-template-columns: repeat(3, 1fr); gap: var(--s-4); } }
+  .item { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: var(--s-4) var(--s-5); }
+  .k { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+  p { margin: var(--s-2) 0 0; font-family: var(--font-serif); font-size: var(--fs-lg); line-height: 1.35; }
+  .upd { font-size: var(--fs-xs); margin-top: var(--s-3); }
+</style>

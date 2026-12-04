@@ -1,0 +1,46 @@
+---
+// Dark footer: name, nav, socials, compliance note. No props.
+import { site } from '../../data/site.config';
+import { profile } from '../../data/profile';
+import SocialRow from '../links/SocialRow.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container inner">
+    <div class="top">
+      <div>
+        <p class="name">{site.name}</p>
+        <p class="role">{profile.role} · {profile.city}</p>
+      </div>
+      <SocialRow size="sm" tone="inverse" includeContact />
+    </div>
+    <nav aria-label="Footer">
+      {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <a href="/disclaimer/">Disclaimer</a>
+    </nav>
+    <p class="note">{site.footerNote} <a href="/disclaimer/">Read the full disclaimer</a>.</p>
+    <p class="copy">© {year} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    margin-top: var(--s-8);
+    padding: var(--s-7) 0 max(var(--s-6), env(safe-area-inset-bottom));
+    font-size: var(--fs-sm);
+  }
+  .inner > * + * { margin-top: var(--s-5); }
+  .top { display: flex; flex-direction: column; gap: var(--s-4); align-items: flex-start; }
+  .top :global(.socials) { justify-content: flex-start; }
+  @media (min-width: 48rem) { .top { flex-direction: row; justify-content: space-between; align-items: center; } }
+  .name { font-family: var(--font-serif); font-size: var(--fs-lg); color: #fff; margin: 0; font-weight: 700; }
+  .role { margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+  nav a { color: var(--footer-text); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  nav a:hover, .note a { color: #fff; }
+  .note { max-width: 46rem; opacity: 0.85; margin-bottom: 0; }
+  .copy { opacity: 0.6; margin-bottom: 0; }
+</style>

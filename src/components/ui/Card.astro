@@ -1,0 +1,30 @@
+---
+// Bordered surface. Props: href (makes the whole card a link), padded (default true).
+interface Props {
+  href?: string;
+  padded?: boolean;
+}
+const { href, padded = true } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class:list={['card', { padded, link: !!href }]} href={href}>
+  <slot />
+</Tag>
+
+<style>
+  .card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    color: inherit;
+    text-decoration: none;
+    height: 100%;
+  }
+  .padded { padding: var(--s-5); }
+  .link { transition: border-color 0.15s, transform 0.15s; }
+  .link:hover { border-color: var(--accent); color: inherit; }
+  .card :global(> :last-child) { margin-bottom: 0; }
+</style>

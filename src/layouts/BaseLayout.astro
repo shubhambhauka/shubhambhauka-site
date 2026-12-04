@@ -1,0 +1,26 @@
+---
+// Main site layout: head, skip link, header, <main>, footer.
+// Props: same as Head (title, description, image, noindex, canonical, type).
+import Head from '../components/layout/Head.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { site } from '../data/site.config';
+
+type Props = import('../components/layout/Head.astro').Props;
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <Head {...props} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

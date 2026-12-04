@@ -1,0 +1,23 @@
+---
+// Small pill label. Props: tone ('default' | 'accent').
+interface Props { tone?: 'default' | 'accent' }
+const { tone = 'default' } = Astro.props;
+---
+
+<span class:list={['tag', tone]}><slot /></span>
+
+<style>
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .accent { background: var(--accent-soft); color: var(--accent); }
+</style>

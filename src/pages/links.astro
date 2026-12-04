@@ -1,0 +1,14 @@
+---
+// Alias of /contact (same content, canonical points to /contact).
+import LinksLayout from '../layouts/LinksLayout.astro';
+import LinkHub from '../components/links/LinkHub.astro';
+import { profile } from '../data/profile';
+---
+
+<LinksLayout
+  title="Links"
+  description={`${profile.name} · ${profile.role} in ${profile.city}. All my links in one place.`}
+  canonical="/contact/"
+>
+  <LinkHub />
+</LinksLayout>

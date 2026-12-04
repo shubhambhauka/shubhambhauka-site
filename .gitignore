@@ -1,0 +1,22 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# secrets — never commit
+.env
+.env.*
+!.env.example
+
+# local DNS backups and audit output
+backups/
+reports/
+screenshots/
+
+# logs / OS
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
