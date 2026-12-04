@@ -11,9 +11,9 @@ export const profile = {
   hometown: 'Jamshedpur, Jharkhand',
   age: 29,
 
-  // [FILL] Put a square photo (at least 800×800) at src/assets/images/profile.jpg
-  // and set this to true. Until then a monogram avatar is shown.
-  hasPhoto: false,
+  // Square photo at src/assets/images/profile.jpg (set false to show the "SB" monogram).
+  // About page portrait: src/assets/images/about.jpg. Re-crop originals with scripts/import-photos.mjs.
+  hasPhoto: true,
 
   // [FILL] optional — where I work / my practice. Leave '' to hide.
   employer: '',

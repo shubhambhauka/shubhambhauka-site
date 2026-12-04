@@ -46,6 +46,26 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <text x="96" y="470" font-family="${sans}" font-size="32" fill="#5b616b">Finance · Tax · Markets · Economics · Ideas</text>
   <text x="96" y="560" font-family="${sans}" font-weight="600" font-size="28" fill="${INK}">shubhambhauka.com</text>
 </svg>`;
-await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile(p('og.png'));
+// If a profile photo exists, place it in a circle on the right of the OG image.
+import { existsSync } from 'node:fs';
+const photoPath = fileURLToPath(new URL('../src/assets/images/profile.jpg', import.meta.url));
+const layers = [];
+if (existsSync(photoPath)) {
+  const d = 360;
+  const mask = Buffer.from(`<svg width="${d}" height="${d}"><circle cx="${d / 2}" cy="${d / 2}" r="${d / 2}" fill="#fff"/></svg>`);
+  const ring = Buffer.from(`<svg width="${d + 16}" height="${d + 16}"><circle cx="${(d + 16) / 2}" cy="${(d + 16) / 2}" r="${(d + 16) / 2}" fill="${ACCENT}"/></svg>`);
+  const photo = await sharp(photoPath).resize(d, d).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
+  layers.push({ input: ring, left: 1200 - 96 - d - 8, top: 135 - 8 }, { input: photo, left: 1200 - 96 - d, top: 135 });
+}
+const ogSvg = layers.length
+  ? og
+      .replace(/<rect x="96" y="96"[\s\S]*?SB<\/text>/, '')
+      .replace(
+        /<text x="96" y="330"[^>]*>Shubham Bhauka<\/text>/,
+        `<text x="96" y="215" font-family="${serif}" font-weight="700" font-size="92" fill="${INK}">Shubham</text>` +
+          `<text x="96" y="315" font-family="${serif}" font-weight="700" font-size="92" fill="${INK}">Bhauka</text>`
+      )
+  : og;
+await sharp(Buffer.from(ogSvg)).composite(layers).png({ compressionLevel: 9 }).toFile(p('og.png'));
 
 console.log('Assets written to public/');
