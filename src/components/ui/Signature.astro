@@ -1,0 +1,33 @@
+---
+// My name in the signature style, as inline SVG (no font download).
+// Props: height (any CSS length, default 2.5rem), weight (extra stroke in font units, thickens thin strokes at small sizes),
+// decorative (true = hidden from screen readers, use when the name is also written as text nearby).
+import { signature } from './signature-path';
+
+interface Props {
+  height?: string;
+  weight?: number;
+  decorative?: boolean;
+  class?: string;
+}
+const { height = '2.5rem', weight = 14, decorative = false, class: className } = Astro.props;
+const [, , w, h] = signature.viewBox.split(' ').map(Number);
+---
+
+<svg
+  class:list={['signature', className]}
+  viewBox={signature.viewBox}
+  width={Math.round((w / h) * 100)}
+  height="100"
+  style={`height:${height};width:auto`}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : signature.text}
+  aria-hidden={decorative ? 'true' : undefined}
+  focusable="false"
+>
+  <path d={signature.d} fill="currentColor" stroke="currentColor" stroke-width={weight} stroke-linejoin="round" />
+</svg>
+
+<style>
+  .signature { display: block; max-width: 100%; overflow: visible; }
+</style>

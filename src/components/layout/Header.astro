@@ -3,13 +3,14 @@
 import { site } from '../../data/site.config';
 import MobileMenu from './MobileMenu.astro';
 import ThemeToggle from '../ui/ThemeToggle.astro';
+import Signature from '../ui/Signature.astro';
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
 <header class="header">
   <div class="container bar">
-    <a class="brand" href="/">{site.name}</a>
+    <a class="brand" href="/" aria-label={`${site.name}, home`}><Signature height="2.5rem" weight={22} decorative /></a>
     <nav class="desk" aria-label="Main">
       {site.nav.filter((n) => n.href !== '/').map((item) => (
         <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>

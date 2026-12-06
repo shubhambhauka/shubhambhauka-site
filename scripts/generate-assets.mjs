@@ -57,14 +57,24 @@ if (existsSync(photoPath)) {
   const photo = await sharp(photoPath).resize(d, d).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
   layers.push({ input: ring, left: 1200 - 96 - d - 8, top: 135 - 8 }, { input: photo, left: 1200 - 96 - d, top: 135 });
 }
+// Name: use the traced signature (src/components/ui/signature-path.ts) if present, else two-line serif.
+import { readFileSync } from 'node:fs';
+const sigFile = fileURLToPath(new URL('../src/components/ui/signature-path.ts', import.meta.url));
+let nameMarkup =
+  `<text x="96" y="215" font-family="${serif}" font-weight="700" font-size="92" fill="${INK}">Shubham</text>` +
+  `<text x="96" y="315" font-family="${serif}" font-weight="700" font-size="92" fill="${INK}">Bhauka</text>`;
+if (existsSync(sigFile)) {
+  const s = readFileSync(sigFile, 'utf8');
+  const vb = s.match(/viewBox: "([^"]+)"/)[1];
+  const sd = s.match(/d: "([^"]+)"/)[1];
+  const [, , vw, vh] = vb.split(' ').map(Number);
+  const w = 600, h = Math.round((w * vh) / vw);
+  nameMarkup = `<svg x="84" y="${330 - h}" width="${w}" height="${h}" viewBox="${vb}"><path d="${sd}" fill="${INK}" stroke="${INK}" stroke-width="16" stroke-linejoin="round"/></svg>`;
+}
 const ogSvg = layers.length
   ? og
       .replace(/<rect x="96" y="96"[\s\S]*?SB<\/text>/, '')
-      .replace(
-        /<text x="96" y="330"[^>]*>Shubham Bhauka<\/text>/,
-        `<text x="96" y="215" font-family="${serif}" font-weight="700" font-size="92" fill="${INK}">Shubham</text>` +
-          `<text x="96" y="315" font-family="${serif}" font-weight="700" font-size="92" fill="${INK}">Bhauka</text>`
-      )
+      .replace(/<text x="96" y="330"[^>]*>Shubham Bhauka<\/text>/, nameMarkup)
   : og;
 await sharp(Buffer.from(ogSvg)).composite(layers).png({ compressionLevel: 9 }).toFile(p('og.png'));
 

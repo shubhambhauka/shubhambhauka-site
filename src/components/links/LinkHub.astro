@@ -1,6 +1,7 @@
 ---
 // The whole link-in-bio page body (used by /contact and /links). No props.
 import Avatar from '../ui/Avatar.astro';
+import Signature from '../ui/Signature.astro';
 import ThemeToggle from '../ui/ThemeToggle.astro';
 import SocialRow from './SocialRow.astro';
 import LinkButton from './LinkButton.astro';
@@ -23,7 +24,7 @@ if (missing.length) console.warn(`[links] Hidden until filled in socials.ts: ${m
 
   <header class="intro">
     <Avatar size={104} />
-    <h1>{profile.name}</h1>
+    <h1><span class="visually-hidden">{profile.name}</span><Signature height="3.4rem" weight={14} decorative /></h1>
     <p class="role">{profile.role} · {profile.city}</p>
     <p class="tagline">{profile.tagline}</p>
     <SocialRow includeContact />
@@ -59,7 +60,7 @@ if (missing.length) console.warn(`[links] Hidden until filled in socials.ts: ${m
   .tools { position: absolute; top: max(var(--s-2), env(safe-area-inset-top)); right: var(--s-2); }
   .intro { text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: var(--s-5); }
   .intro :global(.avatar) { margin-bottom: var(--s-4); }
-  h1 { font-size: 1.75rem; margin-bottom: var(--s-1); }
+  h1 { margin: 0 0 var(--s-2); display: flex; justify-content: center; }
   .role { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); margin-bottom: var(--s-2); }
   .tagline { color: var(--text-muted); margin-bottom: var(--s-4); max-width: 24rem; }
   .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
