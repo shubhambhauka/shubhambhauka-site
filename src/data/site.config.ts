@@ -20,7 +20,7 @@ export const site = {
     { label: 'Content', href: '/content/' },
     { label: 'Travel', href: '/travel/' },
     { label: 'Community', href: '/community/' },
-    { label: 'Links', href: '/contact/' },
+    { label: 'Links', href: '/links/' },
   ],
 
   // Short legal note in every footer. Full text lives on /disclaimer.

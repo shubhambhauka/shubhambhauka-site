@@ -1,4 +1,4 @@
-// Link-in-bio buttons for /contact (and /links).
+// Link-in-bio buttons for /links (/contact redirects there).
 // One entry = one button. Reorder by moving entries. Hide with enabled: false.
 // Schedule with startDate / endDate (YYYY-MM-DD, IST). The site rebuilds daily so
 // scheduled links appear/disappear on their own.

@@ -16,7 +16,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/links') && !page.includes('/404'),
+      filter: (page) => !page.includes('/contact') && !page.includes('/404'),
     }),
   ],
 });

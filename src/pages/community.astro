@@ -13,7 +13,7 @@ const primary = community.joinUrl
     ? { href: community.channelUrl, label: 'Follow the WhatsApp channel', icon: 'whatsapp' as const }
     : instagram
       ? { href: instagram, label: 'Follow on Instagram', icon: 'instagram' as const }
-      : { href: '/contact/', label: 'Find me online', icon: 'arrow' as const };
+      : { href: '/links/', label: 'Find me online', icon: 'arrow' as const };
 const expect = [
   { icon: 'chat' as const, title: 'Real conversations', text: 'Thoughtful discussions on finance, tax, markets, economics and policy. Questions welcome, egos not.' },
   { icon: 'book' as const, title: 'Shared learning', text: 'Books, articles and ideas worth your time, shared by people who actually read them.' },
@@ -71,7 +71,7 @@ const expect = [
       ) : (
         <>
           <p>The community is opening soon. Follow along so you don't miss the invite.</p>
-          {instagram ? <Button href={instagram} icon="instagram" block>Follow on Instagram</Button> : <Button href="/contact/" icon="arrow" block>Find me online</Button>}
+          {instagram ? <Button href={instagram} icon="instagram" block>Follow on Instagram</Button> : <Button href="/links/" icon="arrow" block>Find me online</Button>}
         </>
       )}
       {community.newsletterUrl && (

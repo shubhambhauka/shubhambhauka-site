@@ -1,14 +1,16 @@
 ---
-// Link-in-bio landing page — the URL for the Instagram bio.
-import LinksLayout from '../layouts/LinksLayout.astro';
-import LinkHub from '../components/links/LinkHub.astro';
-import { profile } from '../data/profile';
+// Old address for the link page. Kept so links already shared keep working: sends visitors to /links.
 ---
-
-<LinksLayout
-  title="Links"
-  description={`${profile.name} · ${profile.role} in ${profile.city}. All my links in one place.`}
-  canonical="/contact/"
->
-  <LinkHub />
-</LinksLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Links · Shubham Bhauka</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://shubhambhauka.com/links/" />
+    <meta http-equiv="refresh" content="0; url=/links/" />
+    <script is:inline>location.replace('/links/' + location.search + location.hash);</script>
+  </head>
+  <body><p><a href="/links/">Go to my links</a></p></body>
+</html>

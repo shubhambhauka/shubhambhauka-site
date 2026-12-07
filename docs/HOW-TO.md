@@ -63,7 +63,7 @@ Write in Markdown here.
 ```
 
 - `draft: true` → not published.
-- The newest post automatically becomes the "Read my latest article" button on /contact.
+- The newest post automatically becomes the "Read my latest article" button on /links.
 - Delete the two `sample: true` posts once you have real ones.
 
 ## Add a page

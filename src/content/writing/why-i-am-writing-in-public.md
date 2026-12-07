@@ -24,4 +24,4 @@ Writing forces clarity. If I can't explain something simply, I probably don't un
 
 This isn't a tips channel or a place for professional advice. It's one person's notes and opinions, shared to learn and start conversations.
 
-If any of this resonates, [join the community](/community/) or [find me online](/contact/).
+If any of this resonates, [join the community](/community/) or [find me online](/links/).

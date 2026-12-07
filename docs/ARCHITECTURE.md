@@ -35,7 +35,7 @@ scripts/       generate-assets.mjs, setup-github.sh, setup-dns.sh, verify.sh
 
 ## Link-in-bio
 
-`/contact` (canonical) and `/links` render `LinkHub`. Buttons come from `data/links.ts`, filtered by `lib/links.ts`:
+`/links` renders `LinkHub` (`/contact` is a redirect to it, kept so old links work). Buttons come from `data/links.ts`, filtered by `lib/links.ts`:
 `enabled` → date window (IST) → resolve `auto:latest-post` → drop empty URLs. The build log lists which links are hidden for lack of a URL. A nightly scheduled build keeps date windows accurate.
 
 `/shubham-bhauka.vcf` is generated at build time from `profile.ts` + `socials.ts`.

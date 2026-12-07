@@ -1,5 +1,5 @@
 ---
-// The whole link-in-bio page body (used by /contact and /links). No props.
+// The whole link-in-bio page body (used by /links; /contact redirects there). No props.
 import Avatar from '../ui/Avatar.astro';
 import Signature from '../ui/Signature.astro';
 import ThemeToggle from '../ui/ThemeToggle.astro';
@@ -40,7 +40,7 @@ if (missing.length) console.warn(`[links] Hidden until filled in socials.ts: ${m
 
   <div class="actions">
     <SaveContactButton />
-    <ShareButton url={`${site.url}/contact/`} title={`${profile.name} · links`} />
+    <ShareButton url={`${site.url}/links/`} title={`${profile.name} · links`} />
   </div>
 
   <p class="fine">
