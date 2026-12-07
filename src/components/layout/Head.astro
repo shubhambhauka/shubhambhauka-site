@@ -2,6 +2,7 @@
 // <head> contents shared by both layouts: SEO, Open Graph, icons, theme bootstrap, analytics.
 // Props: title, description, image (absolute or root path), noindex, canonical (path), type.
 import { site } from '../../data/site.config';
+import { BUILD_ID } from '../../lib/build';
 import '../../styles/tokens.css';
 import '../../styles/base.css';
 import '../../styles/utilities.css';
@@ -63,6 +64,24 @@ const { analytics } = site;
 <meta name="twitter:image" content={imageUrl} />
 
 {/* Apply saved theme before first paint (no flash). Wrapped in try for strict in-app browsers. */}
+<!-- Stale-page guard: browsers and in-app browsers (Instagram) can show an old cached copy.
+     Ask the server (uncached) for the current build; if this page is older, reload once. -->
+<script is:inline define:vars={{ build: BUILD_ID }}>
+  (function () {
+    function check() {
+      fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.v || d.v === build) return;
+          var k = 'sb-reloaded-' + d.v;
+          try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+          location.reload();
+        })
+        .catch(function () {});
+    }
+    addEventListener('pageshow', check);
+  })();
+</script>
 <script is:inline>
   (function () {
     try {

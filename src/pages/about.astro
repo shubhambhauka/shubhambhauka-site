@@ -32,7 +32,7 @@ import { profile } from '../data/profile';
     </div>
   </Section>
 
-  <Section eyebrow="The journey" title={`From ${profile.hometown.split(',')[0]} to ${profile.city}`} tone="soft">
+  <Section eyebrow="The journey" title={`From ${profile.hometown.split(',')[0]} to ${profile.city.split(',')[0]}`} tone="soft">
     <ol class="journey">
       {profile.journey.map((j, i) => (
         <li>

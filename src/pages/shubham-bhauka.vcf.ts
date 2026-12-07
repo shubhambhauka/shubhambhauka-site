@@ -15,7 +15,7 @@ export const GET: APIRoute = () => {
     `FN:${esc(profile.name)}`,
     `TITLE:${esc(profile.role)}`,
     profile.employer ? `ORG:${esc(profile.employer)}` : '',
-    `ADR;TYPE=HOME:;;;${esc(profile.city)};Karnataka;;India`,
+    `ADR;TYPE=HOME:;;;${esc(profile.city.split(',')[0])};Karnataka;;India`,
     contact.email ? `EMAIL;TYPE=INTERNET:${contact.email}` : '',
     contact.whatsappNumber ? `TEL;TYPE=CELL:+${contact.whatsappNumber}` : '',
     `URL:${site.url}`,

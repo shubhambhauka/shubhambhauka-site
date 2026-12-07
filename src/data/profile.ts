@@ -7,7 +7,7 @@ export const profile = {
   firstName: 'Shubham',
   initials: 'SB',
   role: 'Chartered Accountant',
-  city: 'Bengaluru',
+  city: 'Bengaluru, India',
   hometown: 'Jamshedpur, Jharkhand',
   age: 29,
 
@@ -34,7 +34,7 @@ export const profile = {
   // The strip under the hero. Keep each item short.
   credentials: [
     { label: 'Chartered Accountant', icon: 'receipt' as IconName },
-    { label: 'Based in Bengaluru', icon: 'pin' as IconName },
+    { label: 'Based in Bengaluru, India', icon: 'pin' as IconName },
     { label: 'From Jamshedpur', icon: 'home' as IconName },
     { label: 'Talking money & markets', icon: 'chat' as IconName },
   ],
