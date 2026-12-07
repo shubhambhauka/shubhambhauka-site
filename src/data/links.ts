@@ -46,7 +46,7 @@ export const links: LinkItem[] = [
   },
   {
     id: 'whatsapp-channel',
-    label: 'Follow my WhatsApp channel',
+    label: 'Join my WhatsApp channel',
     url: community.channelUrl,
     icon: 'whatsapp',
     subtitle: 'Updates, new posts & ideas, straight to WhatsApp',
@@ -97,7 +97,7 @@ export const links: LinkItem[] = [
   },
   {
     id: 'x',
-    label: 'Follow on X',
+    label: 'Retweet my Tweets',
     url: social('x'),
     icon: 'x',
     enabled: true,

@@ -23,7 +23,7 @@ export const socials: Social[] = [
 export const youtubeChannelId = '';
 
 export const contact = {
-  email: '', // [FILL] e.g. hello@shubhambhauka.com
+  email: 'bhauka3@gmail.com', // switch to the domain address once email forwarding is set up
   // [FILL] digits only, with country code, no + or spaces, e.g. 919876543210
   whatsappNumber: '',
   whatsappMessage: 'Hi Shubham, I found you through your website.',
