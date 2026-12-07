@@ -29,7 +29,6 @@ if (missing.length) console.warn(`[links] Hidden until filled in socials.ts: ${m
     <Avatar size={104} />
     <h1><span class="visually-hidden">{profile.name}</span><Signature height="3.4rem" weight={14} decorative /></h1>
     <p class="role">{profile.role} · {profile.city}, India</p>
-    <p class="tagline">{profile.tagline}</p>
     <SocialRow includeContact />
   </header>
 
@@ -70,8 +69,7 @@ if (missing.length) console.warn(`[links] Hidden until filled in socials.ts: ${m
   .intro { text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: var(--s-5); }
   .intro :global(.avatar) { margin-bottom: var(--s-4); }
   h1 { margin: 0 0 var(--s-2); display: flex; justify-content: center; }
-  .role { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); margin-bottom: var(--s-2); }
-  .tagline { color: var(--text-muted); margin-bottom: var(--s-4); max-width: 24rem; }
+  .role { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); margin-bottom: var(--s-4); }
   .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
   .actions { display: flex; gap: var(--s-2); margin-top: var(--s-5); }
   .actions > :global(*) { flex: 1; }
