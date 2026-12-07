@@ -3,26 +3,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import CredentialsStrip from '../components/sections/CredentialsStrip.astro';
 import InterestsGrid from '../components/sections/InterestsGrid.astro';
-import PostList from '../components/sections/PostList.astro';
+import ContentFeed from '../components/sections/ContentFeed.astro';
 import Section from '../components/ui/Section.astro';
 import Button from '../components/ui/Button.astro';
-import { getPosts } from '../lib/posts';
 
-const posts = await getPosts();
 ---
 
 <BaseLayout>
   <Hero />
   <CredentialsStrip />
 
-  <Section eyebrow="What I think about" title="Finance first, but curious about everything" intro="The topics I write and talk about most, and the ones that keep me up at night with a good book.">
+  <Section eyebrow="What I think about" title="Finance first, but curious about everything" intro="The topics I talk about most, and the ones that keep me up at night with a good book.">
     <InterestsGrid limit={4} />
     <div class="more"><Button href="/about/" variant="ghost" icon="arrow">More about me</Button></div>
   </Section>
 
-  <Section eyebrow="Writing" title="Latest notes" tone="soft">
-    <PostList posts={posts} limit={4} />
-    <div class="more"><Button href="/writing/" variant="secondary" icon="arrow">All writing</Button></div>
+  <Section eyebrow="Content" title="Latest from my channels" tone="soft">
+    <ContentFeed limit={6} carousel />
+    <div class="more"><Button href="/content/" variant="secondary" icon="arrow">All my content</Button></div>
   </Section>
 
   <Section eyebrow="Travel" title="Places that shaped how I think" intro="A growing map of everywhere I've been, and where I'm headed next.">

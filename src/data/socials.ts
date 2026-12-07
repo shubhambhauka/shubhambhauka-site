@@ -18,6 +18,9 @@ export const socials: Social[] = [
   { id: 'telegram', label: 'Telegram', icon: 'send', url: '' }, // [FILL] https://t.me/<handle>
 ];
 
+// Used to pull my latest YouTube videos onto /content automatically (public RSS feed, at build time).
+export const youtubeChannelId = 'UC2pQYKMPjCl00F0eGW10hQQ';
+
 export const contact = {
   email: '', // [FILL] e.g. hello@shubhambhauka.com
   // [FILL] digits only, with country code, no + or spaces, e.g. 919876543210

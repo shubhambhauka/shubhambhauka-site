@@ -7,7 +7,7 @@ export const site = {
   domain: 'shubhambhauka.com',
   title: 'Shubham Bhauka · Chartered Accountant, Bengaluru',
   description:
-    'Chartered Accountant in Bengaluru. Writing about finance, tax, equity markets, economics and the ideas that make life richer.',
+    'Chartered Accountant in Bengaluru. Finance, tax, equity markets, economics and the ideas that make life richer.',
   locale: 'en_IN',
   lang: 'en-IN',
   ogImage: '/og.png',
@@ -17,7 +17,7 @@ export const site = {
   nav: [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about/' },
-    { label: 'Writing', href: '/writing/' },
+    { label: 'Content', href: '/content/' },
     { label: 'Travel', href: '/travel/' },
     { label: 'Community', href: '/community/' },
     { label: 'Links', href: '/contact/' },
@@ -27,13 +27,11 @@ export const site = {
   footerNote:
     'Everything here is for education and personal opinion only. It is not professional, tax, legal or investment advice.',
 
-  // Privacy-friendly analytics. Off by default; no cookies either way.
-  // To turn on: create a free GoatCounter site, put its code below, set enabled: true.
-  // Dashboard: https://shubhambhauka.goatcounter.com (free GoatCounter account, code "shubhambhauka").
+  // Microsoft Clarity (free): visitors, heatmaps, session recordings. Dashboard: https://clarity.microsoft.com
+  // [FILL] Paste the Project ID from Clarity → Settings → Setup (looks like "abc123xyz9"). Empty = off.
+  // Loads after the page has finished loading, so it never slows the first paint.
   analytics: {
-    enabled: true,
-    provider: 'goatcounter' as const,
-    goatcounterCode: 'shubhambhauka',
+    clarityProjectId: '',
   },
 };
 

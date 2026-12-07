@@ -13,8 +13,7 @@ const external = /^https?:/.test(item.url);
   href={item.url}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener' : undefined}
-  data-goatcounter-click={`link-${item.id}`}
-  data-goatcounter-title={item.label}
+  data-track={`link-${item.id}`}
 >
   <span class="ico"><Icon name={item.icon} size={22} /></span>
   <span class="txt">

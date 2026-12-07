@@ -20,7 +20,10 @@ if (missing.length) console.warn(`[links] Hidden until filled in socials.ts: ${m
 ---
 
 <div class="hub">
-  <div class="tools"><ThemeToggle /></div>
+  <div class="tools">
+    <a class="back" href="/" data-track="links-to-website">Website <span aria-hidden="true">→</span></a>
+    <ThemeToggle />
+  </div>
 
   <header class="intro">
     <Avatar size={104} />
@@ -57,7 +60,13 @@ if (missing.length) console.warn(`[links] Hidden until filled in socials.ts: ${m
       max(var(--s-6), env(safe-area-inset-bottom)) max(var(--s-4), env(safe-area-inset-left));
     position: relative;
   }
-  .tools { position: absolute; top: max(var(--s-2), env(safe-area-inset-top)); right: var(--s-2); }
+  .tools { position: absolute; top: max(var(--s-2), env(safe-area-inset-top)); right: var(--s-2); display: flex; align-items: center; gap: var(--s-1); }
+  .back {
+    display: inline-flex; align-items: center; gap: 0.3rem; min-height: 36px; padding: 0 var(--s-3);
+    border-radius: var(--radius-pill); font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted);
+    text-decoration: none; border: 1px solid var(--border); background: var(--surface);
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
   .intro { text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: var(--s-5); }
   .intro :global(.avatar) { margin-bottom: var(--s-4); }
   h1 { margin: 0 0 var(--s-2); display: flex; justify-content: center; }

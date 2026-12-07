@@ -111,3 +111,18 @@ Add one line to `src/data/travel.ts`:
 
 `status` is `home`, `visited` or `planned`. Get lat/lon by right-clicking the place in Google Maps.
 The maps deliberately show land and coastlines only, with no country borders (map datasets don't match India's official boundaries). Keep it that way.
+
+## Analytics (Microsoft Clarity)
+
+Paste the Project ID into `analytics.clarityProjectId` in `src/data/site.config.ts`. Empty = off.
+Clarity loads 1.5s after the page finishes loading. Buttons with `data-track="name"` send a named Clarity event on click (Clarity dashboard → Filters → Custom events).
+
+## Content page (/content)
+
+- YouTube uploads appear automatically (public RSS feed, fetched at every build; the site rebuilds nightly).
+- Instagram / X / LinkedIn posts: add one line per post to `src/data/content.ts`. Optional image in `public/content/`.
+
+## Writing (hidden)
+
+The blog is switched off: its pages live in `src/pages/_writing/` (the underscore hides them).
+To bring it back: rename the folder to `writing`, add `{ label: 'Writing', href: '/writing/' }` to `nav`, and set `enabled: true` on the `latest-article` link in `src/data/links.ts`.

@@ -1,5 +1,6 @@
 ---
-// Home hero: avatar, name, role line, headline, short bio, two CTAs. No props (reads profile).
+// Home hero: my signature as one big line (the page's h1), then photo + role, headline, short bio, CTAs.
+// The header logo stays hidden while this signature is on screen (see Header.astro), so the name never shows twice.
 import Avatar from '../ui/Avatar.astro';
 import Signature from '../ui/Signature.astro';
 import Button from '../ui/Button.astro';
@@ -8,31 +9,43 @@ import { profile } from '../../data/profile';
 
 <section class="hero">
   <div class="container inner">
+    <h1 class="sig" data-hero-sig-target>
+      <span class="visually-hidden">{profile.name}</span>
+      <Signature fluid weight={10} decorative />
+    </h1>
     <div class="who">
-      <Avatar size={88} />
-      <div>
-        <p class="name"><span class="visually-hidden">{profile.name}</span><Signature height="2.6rem" weight={18} decorative /></p>
-        <p class="role">{profile.role} · {profile.city}</p>
-      </div>
+      <Avatar size={64} />
+      <p class="role">{profile.role}<span aria-hidden="true"> · </span><br class="br" />{profile.city}</p>
     </div>
-    <h1>Making sense of <span class="em">money, markets</span> and the ideas behind them.</h1>
+    <p class="headline">Making sense of <span class="em">money, markets</span> and the ideas behind them.</p>
     <p class="lead">{profile.shortBio}</p>
     <div class="row cta">
-      <Button href="/writing/" icon="arrow">Read my writing</Button>
+      <Button href="/content/" icon="arrow">See my content</Button>
       <Button href="/community/" variant="secondary">Join the community</Button>
     </div>
   </div>
 </section>
 
 <style>
-  .hero { padding: var(--s-6) 0 var(--s-6); }
-  @media (min-width: 48rem) { .hero { padding: var(--s-8) 0 var(--s-7); } }
-  .inner { max-width: 52rem; margin-left: 0; }
-  @media (min-width: 68rem) { .inner { margin-left: auto; } }
-  .who { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-5); }
-  .name { margin: 0 0 var(--s-1); color: var(--text); }
-  .role { margin: 0; color: var(--accent); font-weight: 600; font-size: var(--fs-sm); }
-  h1 { margin-bottom: var(--s-4); }
+  .hero { padding: var(--s-5) 0 var(--s-6); }
+  @media (min-width: 48rem) { .hero { padding: var(--s-7) 0 var(--s-7); } }
+  /* Mobile: full container width (~90px tall). Desktop: wide and dramatic, capped so it stays one line. */
+  .sig { margin: 0 0 var(--s-4); color: var(--text); width: 100%; }
+  @media (min-width: 48rem) { .sig { max-width: 46rem; margin-bottom: var(--s-5); } }
+  @media (min-width: 72rem) { .sig { max-width: 58rem; } }
+  .who { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-5); }
+  .role { margin: 0; color: var(--accent); font-weight: 600; font-size: var(--fs-sm); line-height: 1.35; }
+  .br { display: none; }
+  .headline {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: var(--fs-2xl);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.01em;
+    max-width: 36rem;
+    margin: 0 0 var(--s-4);
+    text-wrap: balance;
+  }
   .lead { max-width: 38rem; }
   .cta { margin-top: var(--s-5); }
   .cta :global(.btn) { flex: 1 1 auto; }

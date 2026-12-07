@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import PlatformTiles from '../components/sections/PlatformTiles.astro';
+import ContentFeed from '../components/sections/ContentFeed.astro';
+---
+
+<BaseLayout title="Content" description="Latest videos and posts from Shubham Bhauka across YouTube, Instagram, X and WhatsApp, in one place.">
+  <Section>
+    <div class="narrow">
+      <span class="eyebrow">Content</span>
+      <h1>Everything I'm putting out, <span class="em">in one place</span></h1>
+      <p class="lead">Videos, posts and quick takes on finance, tax, markets and life, from all my platforms. Pick where you like to follow.</p>
+    </div>
+    <PlatformTiles />
+  </Section>
+
+  <Section eyebrow="Latest" title="Fresh from my channels" tone="soft">
+    <ContentFeed />
+  </Section>
+</BaseLayout>

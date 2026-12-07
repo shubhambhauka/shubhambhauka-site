@@ -21,14 +21,14 @@ export const profile = {
   tagline: 'Chartered Accountant. Curious about money, markets and meaning.',
 
   shortBio:
-    "I'm Shubham, a Chartered Accountant from Jamshedpur, now living in Bengaluru. I think and write about finance, tax, equity markets and economics, and I'm just as happy talking politics, travel, fitness or spirituality.",
+    "I'm Shubham, a Chartered Accountant from Jamshedpur, now living in Bengaluru. I think and talk about finance, tax, equity markets and economics, and I'm just as happy talking politics, travel, fitness or spirituality.",
 
   longBio: [
     "I'm Shubham Bhauka, a 29-year-old Chartered Accountant. I grew up in Jamshedpur and now call Bengaluru home.",
     "My work has taken me across a wide range: implementation and project management, financial markets and investing, taxation (GST and tax planning), corporate and MCA work such as setting up companies and LLPs, management consulting, and helping people through IEPF share refunds. Each one taught me something different about how money, businesses and rules really work.",
     "My curiosity doesn't stop at work. I follow the equity markets closely, and I read economics and politics to understand why the numbers move the way they do. I like connecting the dots between policy, markets and the everyday money decisions we all make.",
     "Outside of that, I train at the gym and practise calisthenics, and I travel whenever I can. I'm slowly mapping every place I've been on this site. Spirituality, for me, is a practice: a way of thinking and a mindset more than a ritual. People are often surprised by how broad my interests are, and by my slightly unusual taste in things. These days I'm learning, honestly, a bit of everything, and I'm happiest deep in a conversation that changes how I see things.",
-    "This site is where I'm building that in public: writing down what I learn, sharing honest opinions, and slowly building a community of people who like to think things through. If that sounds like you, say hello.",
+    "This site is where I'm building that in public: sharing what I learn, giving honest opinions, and slowly building a community of people who like to think things through. If that sounds like you, say hello.",
   ],
 
   // The strip under the hero. Keep each item short.
@@ -36,7 +36,7 @@ export const profile = {
     { label: 'Chartered Accountant', icon: 'receipt' as IconName },
     { label: 'Based in Bengaluru', icon: 'pin' as IconName },
     { label: 'From Jamshedpur', icon: 'home' as IconName },
-    { label: 'Writing on money & markets', icon: 'pen' as IconName },
+    { label: 'Talking money & markets', icon: 'chat' as IconName },
   ],
 
   // Areas of work experience (About page). Describes experience; not an offer of services.

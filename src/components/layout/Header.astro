@@ -6,11 +6,33 @@ import ThemeToggle from '../ui/ThemeToggle.astro';
 import Signature from '../ui/Signature.astro';
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const isHome = path === '/';
 ---
 
 <header class="header">
   <div class="container bar">
-    <a class="brand" href="/" aria-label={`${site.name}, home`}><Signature height="2.5rem" weight={22} decorative /></a>
+    <a class:list={['brand', { handoff: isHome }]} href="/" aria-label={`${site.name}, home`}><Signature height="2.5rem" weight={22} decorative /></a>
+    {isHome && (
+      <script is:inline>
+        // Home only: hide the header logo while the big hero signature is on screen,
+        // then slide it up into the header once the hero signature scrolls away.
+        (function () {
+          if (!('IntersectionObserver' in window)) return; // old browsers: logo simply stays visible
+          var d = document.documentElement;
+          d.setAttribute('data-hero-sig', '');
+          function start() {
+            var t = document.querySelector('[data-hero-sig-target]');
+            if (!t) { d.removeAttribute('data-hero-sig'); return; }
+            new IntersectionObserver(function (e) {
+              if (e[0].isIntersecting) d.setAttribute('data-hero-sig', '');
+              else d.removeAttribute('data-hero-sig');
+            }, { rootMargin: '-64px 0px 0px 0px' }).observe(t);
+          }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+          else start();
+        })();
+      </script>
+    )}
     <nav class="desk" aria-label="Main">
       {site.nav.filter((n) => n.href !== '/').map((item) => (
         <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
@@ -52,6 +74,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     position: relative;
     z-index: 60;
   }
+  .handoff { transition: opacity 0.35s ease, transform 0.35s ease; }
+  :global(html[data-hero-sig]) .handoff { opacity: 0; transform: translateY(14px); pointer-events: none; }
   .desk { display: none; }
   @media (min-width: 48rem) {
     .desk { display: flex; gap: var(--s-1); margin-left: auto; }

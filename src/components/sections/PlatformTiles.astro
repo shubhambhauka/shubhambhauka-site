@@ -1,0 +1,67 @@
+---
+// "Where to find me" tiles: one per active platform, in each platform's colour. No props.
+import Icon from '../ui/Icon.astro';
+import { activeSocials, community } from '../../data/socials';
+
+const blurbs: Record<string, string> = {
+  youtube: 'Explainers & CA revision',
+  instagram: 'Daily thoughts & reels',
+  x: 'Quick takes on markets & news',
+  linkedin: 'Work & professional notes',
+  telegram: 'Updates & discussions',
+};
+const handle = (url: string) => {
+  const m = url.match(/(?:instagram\.com|x\.com|youtube\.com|t\.me|linkedin\.com\/in)\/(@?[^/?#]+)/);
+  return m ? (m[1].startsWith('@') ? m[1] : '@' + m[1]) : '';
+};
+const tiles = [
+  ...activeSocials().map((s) => ({ id: s.id, label: s.label, icon: s.icon, url: s.url, sub: blurbs[s.id] ?? '', handle: handle(s.url) })),
+  ...(community.channelUrl
+    ? [{ id: 'whatsapp', label: 'WhatsApp channel', icon: 'whatsapp' as const, url: community.channelUrl, sub: 'Updates straight to your phone', handle: '' }]
+    : []),
+];
+---
+
+<ul class="tiles">
+  {tiles.map((t) => (
+    <li>
+      <a class={`tile p-${t.id}`} href={t.url} target="_blank" rel="noopener me" data-track={`content-follow-${t.id}`}>
+        <span class="ico"><Icon name={t.icon} size={22} /></span>
+        <span class="txt">
+          <span class="name">{t.label}</span>
+          <span class="sub">{t.handle || t.sub}</span>
+        </span>
+        <span class="go">Follow</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: 1fr; }
+  @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+  .tile {
+    --brand: var(--accent);
+    display: flex; align-items: center; gap: var(--s-3);
+    min-height: 68px; padding: var(--s-3) var(--s-4);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    color: var(--text); text-decoration: none; position: relative; overflow: hidden;
+  }
+  .tile::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--brand); }
+  .tile:hover { border-color: var(--brand); color: var(--text); }
+  .ico { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; background: var(--brand); color: #fff; flex: none; }
+  .txt { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.3; }
+  .name { font-weight: 700; }
+  .sub { font-size: var(--fs-xs); color: var(--text-muted); }
+  .go { font-size: var(--fs-xs); font-weight: 700; color: var(--brand); padding: 0.35rem 0.75rem; border: 1.5px solid var(--brand); border-radius: var(--radius-pill); }
+  .p-youtube { --brand: #e0202f; }
+  .p-instagram { --brand: #d6249f; }
+  .p-instagram .ico { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+  .p-x { --brand: #111; }
+  :global(:root[data-theme='dark']) .p-x { --brand: #e7e9ea; }
+  :global(:root[data-theme='dark']) .p-x .ico { color: #000; }
+  .p-whatsapp { --brand: #1ea952; }
+  .p-telegram { --brand: #229ed9; }
+  .p-linkedin { --brand: #0a66c2; }
+</style>

@@ -6,6 +6,14 @@ import Icon from '../components/ui/Icon.astro';
 import { community, socials } from '../data/socials';
 
 const instagram = socials.find((s) => s.id === 'instagram')?.url;
+// The first, most prominent button: best available way to join right now.
+const primary = community.joinUrl
+  ? { href: community.joinUrl, label: 'Join the community', icon: 'users' as const }
+  : community.channelUrl
+    ? { href: community.channelUrl, label: 'Follow the WhatsApp channel', icon: 'whatsapp' as const }
+    : instagram
+      ? { href: instagram, label: 'Follow on Instagram', icon: 'instagram' as const }
+      : { href: '/contact/', label: 'Find me online', icon: 'arrow' as const };
 const expect = [
   { icon: 'chat' as const, title: 'Real conversations', text: 'Thoughtful discussions on finance, tax, markets, economics and policy. Questions welcome, egos not.' },
   { icon: 'book' as const, title: 'Shared learning', text: 'Books, articles and ideas worth your time, shared by people who actually read them.' },
@@ -20,6 +28,10 @@ const expect = [
       <span class="eyebrow">Community</span>
       <h1>A place for people who like to <span class="em">think things through</span>.</h1>
       <p class="lead">The best things I've learnt came from long conversations with curious people. I'm building a small community to have more of them, about money, markets, economics, and life beyond the numbers.</p>
+      <div class="hero-cta">
+        <Button href={primary.href} icon={primary.icon}>{primary.label}</Button>
+        <a class="how" href="#join">How it works ↓</a>
+      </div>
     </div>
   </Section>
 
@@ -44,7 +56,7 @@ const expect = [
   </Section>
 
   <Section tone="soft">
-    <div class="narrow join">
+    <div class="narrow join" id="join">
       <h2>How to join</h2>
       {community.joinUrl ? (
         <>
@@ -76,4 +88,8 @@ const expect = [
   .ico { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 12px; background: var(--accent-soft); color: var(--accent); margin-bottom: var(--s-3); }
   .rules li { margin-bottom: var(--s-3); }
   .join :global(.btn) { margin-top: var(--s-3); }
+  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-5); }
+  .hero-cta :global(.btn) { min-height: 52px; padding: 0 var(--s-6); font-size: var(--fs-base); }
+  @media (max-width: 30rem) { .hero-cta :global(.btn) { width: 100%; } }
+  .how { font-weight: 600; font-size: var(--fs-sm); text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
 </style>

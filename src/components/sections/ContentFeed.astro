@@ -1,0 +1,129 @@
+---
+// Mixed feed of my latest content: YouTube uploads (automatic) + hand-picked posts (data/content.ts).
+// Platform filter chips work with CSS only (no JS). Props: limit (videos to fetch), carousel (swipeable row on phones).
+import Icon from '../ui/Icon.astro';
+import { getLatestVideos } from '../../lib/youtube';
+import { content } from '../../data/content';
+import { socials } from '../../data/socials';
+import type { IconName } from '../ui/icons';
+
+interface Props { limit?: number; carousel?: boolean }
+const { limit = 9, carousel = false } = Astro.props;
+
+type Card = { platform: string; url: string; title: string; date: string; image?: string; video?: boolean };
+const videos = await getLatestVideos(limit);
+const cards: Card[] = [
+  ...videos.map((v) => ({ platform: 'youtube', url: v.url, title: v.title, date: v.date, image: v.thumb, video: true })),
+  ...content.map((c) => ({ ...c })),
+].sort((a, b) => (a.date < b.date ? 1 : -1));
+
+const meta: Record<string, { label: string; icon: IconName }> = {
+  youtube: { label: 'YouTube', icon: 'youtube' },
+  instagram: { label: 'Instagram', icon: 'instagram' },
+  x: { label: 'X', icon: 'x' },
+  linkedin: { label: 'LinkedIn', icon: 'linkedin' },
+  whatsapp: { label: 'WhatsApp', icon: 'whatsapp' },
+};
+const present = [...new Set(cards.map((c) => c.platform))];
+const filters = present.length > 1 ? ['all', ...present] : [];
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+const followUrl = (p: string) => socials.find((s) => s.id === p)?.url;
+---
+
+<div class="feedwrap">
+  {filters.map((f, i) => (
+    <input type="radio" name="feed-filter" id={`ff-${f}`} class="visually-hidden" checked={i === 0} />
+  ))}
+  {filters.length > 0 && (
+    <div class="chips" role="group" aria-label="Filter by platform">
+      {filters.map((f) => <label for={`ff-${f}`} data-f={f}>{f === 'all' ? 'All' : meta[f]?.label ?? f}</label>)}
+    </div>
+  )}
+
+  {cards.length === 0 ? (
+    <p class="muted">New content is on its way. Follow along on the platforms above.</p>
+  ) : (
+    <ul class:list={['feed', { carousel }]}>
+      {cards.map((c, i) => (
+        <li class={`card p-${c.platform}`} data-p={c.platform}>
+          <a href={c.url} target="_blank" rel="noopener" data-track={`content-${c.platform}`}>
+            {c.image ? (
+              <span class="media">
+                <img src={c.image} alt="" width="320" height="180" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                {c.video && <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>}
+              </span>
+            ) : (
+              <span class="media text" aria-hidden="true"><Icon name={meta[c.platform]?.icon ?? 'link'} size={36} /></span>
+            )}
+            <span class="body">
+              <span class="badge"><Icon name={meta[c.platform]?.icon ?? 'link'} size={14} /> {meta[c.platform]?.label ?? c.platform} · {fmt(c.date)}</span>
+              <span class="title">{c.title}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {present.map((p) => followUrl(p) && (
+    <a class={`more more-${p}`} href={followUrl(p)} target="_blank" rel="noopener">See everything on {meta[p]?.label} <Icon name="external" size={16} /></a>
+  ))}
+</div>
+
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .chips label {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--s-4);
+    border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--surface);
+    font-size: var(--fs-sm); font-weight: 600; cursor: pointer;
+  }
+  #ff-all:checked ~ .chips [data-f='all'],
+  #ff-youtube:checked ~ .chips [data-f='youtube'],
+  #ff-instagram:checked ~ .chips [data-f='instagram'],
+  #ff-x:checked ~ .chips [data-f='x'],
+  #ff-linkedin:checked ~ .chips [data-f='linkedin'],
+  #ff-whatsapp:checked ~ .chips [data-f='whatsapp'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  #ff-youtube:checked ~ .feed .card:not([data-p='youtube']),
+  #ff-instagram:checked ~ .feed .card:not([data-p='instagram']),
+  #ff-x:checked ~ .feed .card:not([data-p='x']),
+  #ff-linkedin:checked ~ .feed .card:not([data-p='linkedin']),
+  #ff-whatsapp:checked ~ .feed .card:not([data-p='whatsapp']) { display: none; }
+
+  .feed { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
+  /* Phones: swipeable row with snap; tablets/desktop: normal grid. */
+  @media (max-width: 35.99rem) {
+    .feed.carousel {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%;
+      overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding-bottom: var(--s-2);
+      margin-right: calc(-1 * max(var(--s-4), env(safe-area-inset-right)));
+      padding-right: max(var(--s-4), env(safe-area-inset-right));
+    }
+    .feed.carousel::-webkit-scrollbar { display: none; }
+    .feed.carousel .card { scroll-snap-align: start; }
+  }
+  @media (min-width: 36rem) { .feed { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .feed { grid-template-columns: repeat(3, 1fr); } }
+  .card a {
+    display: flex; flex-direction: column; height: 100%;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; color: var(--text); text-decoration: none; transition: border-color 0.15s, transform 0.15s;
+  }
+  .card a:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+  .media { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--surface-2); }
+  .media img { width: 100%; height: 100%; object-fit: cover; }
+  .media.text { display: flex; align-items: center; justify-content: center; color: var(--accent); }
+  .p-instagram .media.text { background: linear-gradient(135deg, #fdf497, #fd5949 45%, #d6249f 65%, #285aeb); color: #fff; }
+  .p-x .media.text { background: #111; color: #fff; }
+  .p-whatsapp .media.text { background: #1ea952; color: #fff; }
+  .p-linkedin .media.text { background: #0a66c2; color: #fff; }
+  .play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 52px; height: 52px; border-radius: 50%; background: rgba(224, 32, 47, 0.92); color: #fff;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+  .body { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4); }
+  .badge { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted); }
+  .title { font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .more { display: inline-flex; align-items: center; gap: var(--s-2); margin: var(--s-5) var(--s-4) 0 0; min-height: var(--tap); font-weight: 600; text-decoration: none; }
+</style>

@@ -4,13 +4,15 @@
 // decorative (true = hidden from screen readers, use when the name is also written as text nearby).
 import { signature } from './signature-path';
 
+// fluid: fill the parent's width (height follows) instead of a fixed height.
 interface Props {
   height?: string;
   weight?: number;
   decorative?: boolean;
+  fluid?: boolean;
   class?: string;
 }
-const { height = '2.5rem', weight = 14, decorative = false, class: className } = Astro.props;
+const { height = '2.5rem', weight = 14, decorative = false, fluid = false, class: className } = Astro.props;
 const [, , w, h] = signature.viewBox.split(' ').map(Number);
 ---
 
@@ -19,7 +21,7 @@ const [, , w, h] = signature.viewBox.split(' ').map(Number);
   viewBox={signature.viewBox}
   width={Math.round((w / h) * 100)}
   height="100"
-  style={`height:${height};width:auto`}
+  style={fluid ? 'width:100%;height:auto' : `height:${height};width:auto`}
   role={decorative ? undefined : 'img'}
   aria-label={decorative ? undefined : signature.text}
   aria-hidden={decorative ? 'true' : undefined}

@@ -21,7 +21,7 @@ const items = [
   <ul class:list={['socials', size, tone]}>
     {items.map((s) => (
       <li>
-        <a href={s.url} target={s.url.startsWith('http') ? '_blank' : undefined} rel="noopener me" aria-label={s.label} data-goatcounter-click={`social-${s.id}`}>
+        <a href={s.url} target={s.url.startsWith('http') ? '_blank' : undefined} rel="noopener me" aria-label={s.label} data-track={`social-${s.id}`}>
           <Icon name={s.icon} size={size === 'sm' ? 18 : 20} />
         </a>
       </li>
