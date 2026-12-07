@@ -31,7 +31,7 @@ export const site = {
   // [FILL] Paste the Project ID from Clarity → Settings → Setup (looks like "abc123xyz9"). Empty = off.
   // Loads after the page has finished loading, so it never slows the first paint.
   analytics: {
-    clarityProjectId: '',
+    clarityProjectId: 'zpb13u3niy',
   },
 };
 
