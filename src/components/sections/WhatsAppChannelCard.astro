@@ -1,0 +1,75 @@
+---
+// Featured card for my public WhatsApp channel: name, description, topics, live follower count, Follow button.
+// Props: compact (smaller version for the home page).
+import Icon from '../ui/Icon.astro';
+import Avatar from '../ui/Avatar.astro';
+import { community } from '../../data/socials';
+import { getChannelFollowers } from '../../lib/whatsapp';
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const followers = await getChannelFollowers();
+const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}K` : String(n));
+---
+
+{community.channelUrl && (
+  <article class:list={['wa', { compact }]}>
+    <div class="top">
+      <div class="who">
+        <span class="pic"><Avatar size={56} eager={false} /><span class="badge"><Icon name="whatsapp" size={14} /></span></span>
+        <div>
+          <p class="kicker">WhatsApp channel</p>
+          <h2 class="name">{community.channelName}</h2>
+          {followers && <p class="count"><strong>{fmt(followers)}</strong> followers and growing</p>}
+        </div>
+      </div>
+    </div>
+    <p class="about">{community.channelAbout}</p>
+    <ul class="topics">
+      {community.channelTopics.map((t) => <li>{t}</li>)}
+    </ul>
+    <a class="follow" href={community.channelUrl} target="_blank" rel="noopener" data-track="wa-channel-follow">
+      <Icon name="whatsapp" size={20} /> Follow on WhatsApp
+    </a>
+    {!compact && <p class="note">Free · Updates land straight in your WhatsApp · Your number stays private</p>}
+  </article>
+)}
+
+<style>
+  .wa {
+    --wa: #1ea952;
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--s-5);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .wa::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--wa); }
+  @media (min-width: 48rem) { .wa { padding: var(--s-6); } }
+  .who { display: flex; align-items: center; gap: var(--s-3); }
+  .pic { position: relative; flex: none; }
+  .pic :global(.avatar) { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--wa); }
+  .badge {
+    position: absolute; right: -4px; bottom: -4px; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--wa); color: #fff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+  .kicker { margin: 0; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--wa); }
+  .name { margin: 2px 0 0; font-size: var(--fs-lg); line-height: 1.25; }
+  .count { margin: 2px 0 0; font-size: var(--fs-sm); color: var(--text-muted); }
+  .count strong { color: var(--text); }
+  .about { margin: var(--s-4) 0 var(--s-3); font-family: var(--font-serif); font-size: var(--fs-lg); line-height: 1.45; }
+  .compact .about { font-size: var(--fs-base); }
+  .topics { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .topics li { font-size: var(--fs-xs); font-weight: 600; padding: 0.3rem 0.75rem; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--text-muted); }
+  .follow {
+    display: flex; align-items: center; justify-content: center; gap: var(--s-2);
+    min-height: 52px; border-radius: var(--radius-pill); background: var(--wa); color: #fff;
+    font-weight: 700; text-decoration: none;
+  }
+  .follow:hover { color: #fff; filter: brightness(0.95); }
+  @media (min-width: 48rem) { .follow { display: inline-flex; padding: 0 var(--s-6); } }
+  .note { margin: var(--s-3) 0 0; font-size: var(--fs-xs); color: var(--text-muted); }
+</style>

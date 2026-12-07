@@ -119,7 +119,7 @@ Clarity loads 1.5s after the page finishes loading. Buttons with `data-track="na
 
 ## Content page (/content)
 
-- YouTube uploads appear automatically (public RSS feed, fetched at every build; the site rebuilds nightly).
+- YouTube auto-feed is OFF (set `youtubeChannelId` in src/data/socials.ts to turn it on). The WhatsApp channel card is shown first.
 - Instagram / X / LinkedIn posts: add one line per post to `src/data/content.ts`. Optional image in `public/content/`.
 
 ## Writing (hidden)

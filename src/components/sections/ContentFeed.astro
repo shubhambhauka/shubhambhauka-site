@@ -24,7 +24,8 @@ const meta: Record<string, { label: string; icon: IconName }> = {
   linkedin: { label: 'LinkedIn', icon: 'linkedin' },
   whatsapp: { label: 'WhatsApp', icon: 'whatsapp' },
 };
-const present = [...new Set(cards.map((c) => c.platform))];
+const priority = ['whatsapp', 'x', 'instagram', 'linkedin', 'youtube'];
+const present = priority.filter((p) => cards.some((c) => c.platform === p));
 const filters = present.length > 1 ? ['all', ...present] : [];
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
 const followUrl = (p: string) => socials.find((s) => s.id === p)?.url;
@@ -40,9 +41,7 @@ const followUrl = (p: string) => socials.find((s) => s.id === p)?.url;
     </div>
   )}
 
-  {cards.length === 0 ? (
-    <p class="muted">New content is on its way. Follow along on the platforms above.</p>
-  ) : (
+  {cards.length > 0 && (
     <ul class:list={['feed', { carousel }]}>
       {cards.map((c, i) => (
         <li class={`card p-${c.platform}`} data-p={c.platform}>

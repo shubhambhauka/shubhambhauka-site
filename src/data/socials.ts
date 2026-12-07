@@ -19,7 +19,8 @@ export const socials: Social[] = [
 ];
 
 // Used to pull my latest YouTube videos onto /content automatically (public RSS feed, at build time).
-export const youtubeChannelId = 'UC2pQYKMPjCl00F0eGW10hQQ';
+// Automatic YouTube feed is OFF (user doesn't want the old 2022 videos shown). To turn on later: put 'UC2pQYKMPjCl00F0eGW10hQQ' back here.
+export const youtubeChannelId = '';
 
 export const contact = {
   email: '', // [FILL] e.g. hello@shubhambhauka.com
@@ -32,6 +33,11 @@ export const contact = {
 export const community = {
   // WhatsApp Channel for updates (one-way broadcast).
   channelUrl: 'https://whatsapp.com/channel/0029Vb8rNSA2975HCLDl6J1q',
+  // Shown on /content and Home. Name + description are the channel's own text; follower count is fetched at build.
+  channelName: 'UPDATES by CA Shubham Bhauka',
+  channelAbout:
+    'Be it financial, business, political, legal or any other kind of update, new or old, viral or rare: anything that interests me, and might interest you too.',
+  channelTopics: ['Financial', 'Business', 'Political', 'Legal'],
   // [FILL] later: WhatsApp Community / Telegram group invite link for two-way discussion
   joinUrl: '',
   platform: 'WhatsApp',

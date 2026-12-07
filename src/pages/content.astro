@@ -1,21 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/ui/Section.astro';
+import WhatsAppChannelCard from '../components/sections/WhatsAppChannelCard.astro';
 import PlatformTiles from '../components/sections/PlatformTiles.astro';
 import ContentFeed from '../components/sections/ContentFeed.astro';
+import { content } from '../data/content';
 ---
 
-<BaseLayout title="Content" description="Latest videos and posts from Shubham Bhauka across YouTube, Instagram, X and WhatsApp, in one place.">
+<BaseLayout title="Content" description="Updates, posts and quick takes from Shubham Bhauka: WhatsApp channel, X and Instagram, in one place.">
   <Section>
-    <div class="narrow">
+    <div class="narrow intro">
       <span class="eyebrow">Content</span>
-      <h1>Everything I'm putting out, <span class="em">in one place</span></h1>
-      <p class="lead">Videos, posts and quick takes on finance, tax, markets and life, from all my platforms. Pick where you like to follow.</p>
+      <h1>Updates worth your time, <span class="em">in one place</span></h1>
+      <p class="lead">Finance, business, politics, law and whatever else is worth knowing. The fastest way to get it is my WhatsApp channel.</p>
     </div>
-    <PlatformTiles />
+    <WhatsAppChannelCard />
   </Section>
 
-  <Section eyebrow="Latest" title="Fresh from my channels" tone="soft">
-    <ContentFeed />
+  {content.length > 0 && (
+    <Section eyebrow="Latest" title="Recent posts" tone="soft">
+      <ContentFeed />
+    </Section>
+  )}
+
+  <Section eyebrow="Also find me on" title="Quick takes & everyday thoughts" tone={content.length > 0 ? 'default' : 'soft'}>
+    <PlatformTiles order={['x', 'instagram']} />
   </Section>
 </BaseLayout>
+
+<style>
+  .intro { margin-bottom: var(--s-5); }
+</style>

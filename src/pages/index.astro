@@ -4,6 +4,8 @@ import Hero from '../components/sections/Hero.astro';
 import CredentialsStrip from '../components/sections/CredentialsStrip.astro';
 import InterestsGrid from '../components/sections/InterestsGrid.astro';
 import ContentFeed from '../components/sections/ContentFeed.astro';
+import WhatsAppChannelCard from '../components/sections/WhatsAppChannelCard.astro';
+import { content } from '../data/content';
 import Section from '../components/ui/Section.astro';
 import Button from '../components/ui/Button.astro';
 
@@ -18,8 +20,9 @@ import Button from '../components/ui/Button.astro';
     <div class="more"><Button href="/about/" variant="ghost" icon="arrow">More about me</Button></div>
   </Section>
 
-  <Section eyebrow="Content" title="Latest from my channels" tone="soft">
-    <ContentFeed limit={6} carousel />
+  <Section eyebrow="Updates" title="Stay in the loop" tone="soft">
+    <div class="wa-wrap"><WhatsAppChannelCard compact /></div>
+    {content.length > 0 && <div class="feed-gap"><ContentFeed carousel /></div>}
     <div class="more"><Button href="/content/" variant="secondary" icon="arrow">All my content</Button></div>
   </Section>
 
@@ -42,5 +45,7 @@ import Button from '../components/ui/Button.astro';
 
 <style>
   .more { margin-top: var(--s-5); }
+  .wa-wrap { max-width: 40rem; }
+  .feed-gap { margin-top: var(--s-6); }
   .cta { max-width: var(--measure); }
 </style>

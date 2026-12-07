@@ -1,5 +1,5 @@
 ---
-// "Where to find me" tiles: one per active platform, in each platform's colour. No props.
+// "Where to find me" tiles in each platform's colour. Props: order (platform ids to show, in this order).
 import Icon from '../ui/Icon.astro';
 import { activeSocials, community } from '../../data/socials';
 
@@ -14,12 +14,15 @@ const handle = (url: string) => {
   const m = url.match(/(?:instagram\.com|x\.com|youtube\.com|t\.me|linkedin\.com\/in)\/(@?[^/?#]+)/);
   return m ? (m[1].startsWith('@') ? m[1] : '@' + m[1]) : '';
 };
-const tiles = [
+interface Props { order?: string[] }
+const { order = ['whatsapp', 'x', 'instagram', 'youtube', 'linkedin', 'telegram'] } = Astro.props;
+const all = [
   ...activeSocials().map((s) => ({ id: s.id, label: s.label, icon: s.icon, url: s.url, sub: blurbs[s.id] ?? '', handle: handle(s.url) })),
   ...(community.channelUrl
     ? [{ id: 'whatsapp', label: 'WhatsApp channel', icon: 'whatsapp' as const, url: community.channelUrl, sub: 'Updates straight to your phone', handle: '' }]
     : []),
 ];
+const tiles = order.map((id) => all.find((t) => t.id === id)).filter((t): t is (typeof all)[number] => !!t);
 ---
 
 <ul class="tiles">
