@@ -34,11 +34,11 @@ import { profile } from '../../data/profile';
     font-size: var(--fs-2xl);
     line-height: var(--lh-tight);
     letter-spacing: -0.01em;
-    max-width: 36rem;
-    margin: 0 0 var(--s-4);
+    max-width: none;
     text-wrap: balance;
+    margin: 0 0 var(--s-4);
   }
-  .lead { max-width: 38rem; }
+  .lead { max-width: var(--measure); }
   .cta { margin-top: var(--s-5); }
   .cta :global(.btn) { flex: 1 1 auto; }
   @media (min-width: 30rem) { .cta :global(.btn) { flex: 0 0 auto; } }

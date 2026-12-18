@@ -53,7 +53,7 @@
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 6px 20px -8px rgba(16, 24, 40, 0.12);
 
   --container: 68rem;
-  --measure: 40rem;
+  --measure: 40rem; /* text column: phones/tablets use full width anyway; widened on desktop below */
   --tap: 48px;
   --header-h: 60px;
 
@@ -97,4 +97,9 @@
   --focus: #8fb3ff;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
+}
+
+/* Desktop: let text columns use more of the screen (about 90 characters a line). */
+@media (min-width: 64rem) {
+  :root { --measure: 54rem; }
 }

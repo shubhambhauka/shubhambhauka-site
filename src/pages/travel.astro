@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/ui/Section.astro';
 import TravelMap from '../components/sections/TravelMap.astro';
 import { places } from '../data/travel';
+import { travelBadges } from '../data/badges';
 
 const groups = [
   { status: 'home', title: 'Home' },
@@ -11,7 +12,9 @@ const groups = [
 ] as const;
 const countries = new Set(places.filter((p) => p.status !== 'planned').map((p) => p.country)).size;
 const cities = places.filter((p) => p.status !== 'planned').length;
-const jyotirlingas = places.filter((p) => p.jyotirlinga && p.status !== 'planned').length;
+const badges = travelBadges(places);
+const states = badges.find((b) => b.id === 'states')?.done ?? 0;
+const uts = badges.find((b) => b.id === 'uts')?.done ?? 0;
 ---
 
 <BaseLayout title="Travel map" description="A growing map of the places Shubham Bhauka has lived, visited and plans to explore.">
@@ -20,12 +23,28 @@ const jyotirlingas = places.filter((p) => p.jyotirlinga && p.status !== 'planned
       <span class="eyebrow">Travel</span>
       <h1>Places that shaped how I think</h1>
       <p class="lead">Every trip changes the lens a little. This map grows as I go. Tap a pin to see the story.</p>
-      <p class="stats"><strong>{cities}</strong> places · <strong>{countries}</strong> {countries === 1 ? 'country' : 'countries'}</p>
-      {jyotirlingas > 0 && (
-        <p class="badge"><span class="om" aria-hidden="true">🕉</span> <strong>{jyotirlingas} of 12</strong> Jyotirlingas visited{jyotirlingas === 12 && <span class="done">All twelve ✓</span>}</p>
-      )}
+      <p class="stats"><strong>{cities}</strong> places · <strong>{states}</strong> states{uts > 0 && <> · <strong>{uts}</strong> {uts === 1 ? 'UT' : 'UTs'}</>}{countries > 1 && <> · <strong>{countries}</strong> countries</>}</p>
     </div>
     <TravelMap places={places} />
+  </Section>
+
+  <Section eyebrow="Badges" title="How much of India I've seen">
+    <ul class="badges">
+      {badges.map((b) => {
+        const full = b.done === b.total;
+        return (
+          <li class:list={['bd', { full }]}>
+            <span class="bico" aria-hidden="true">{b.icon}</span>
+            <span class="btxt">
+              <span class="btitle">{b.title}</span>
+              <span class="bnum"><strong>{b.done}</strong> of {b.total}{full && <span class="tick"> ✓ Complete</span>}</span>
+              <span class="bar" aria-hidden="true"><span style={`width:${Math.round((b.done / b.total) * 100)}%`}></span></span>
+              {!full && b.missing.length > 0 && b.missing.length <= 3 && <span class="bnext">Still to go: {b.missing.join(', ')}</span>}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
   </Section>
 
   <Section tone="soft">
@@ -56,14 +75,19 @@ const jyotirlingas = places.filter((p) => p.jyotirlinga && p.status !== 'planned
 </BaseLayout>
 
 <style>
-  .stats { color: var(--text-muted); margin-bottom: var(--s-3); }
-  .badge {
-    display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-2);
-    margin: 0 0 var(--s-5); padding: 0.45rem 0.9rem; border-radius: var(--radius-pill);
-    background: var(--accent-soft); color: var(--text); font-size: var(--fs-sm);
-  }
-  .badge strong { color: var(--accent); }
-  .done { font-size: var(--fs-xs); font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius-pill); padding: 0.1rem 0.55rem; }
+  .stats { color: var(--text-muted); margin-bottom: var(--s-5); }
+  .badges { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+  .bd { display: flex; gap: var(--s-3); align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s-4); }
+  .bd.full { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .bico { font-size: 1.6rem; line-height: 1; flex: none; width: 2.6rem; height: 2.6rem; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--accent-soft); }
+  .btxt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+  .btitle { font-weight: 700; }
+  .bnum { font-size: var(--fs-sm); color: var(--text-muted); }
+  .bnum strong { color: var(--accent); font-size: var(--fs-lg); }
+  .tick { color: var(--accent); font-weight: 700; }
+  .bar { display: block; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-top: var(--s-1); }
+  .bar span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+  .bnext { font-size: var(--fs-xs); color: var(--text-muted); margin-top: var(--s-1); }
   .stats strong { color: var(--accent); font-size: var(--fs-lg); }
   .groups { display: grid; gap: var(--s-6); }
   .groups h2 { font-size: var(--fs-xl); }

@@ -13,7 +13,6 @@ export interface Place {
   status: 'home' | 'visited' | 'planned';
   when?: string; // free text, e.g. '2023' or 'Dec 2026'
   note?: string; // one line
-  shaktiPeeth?: string; // name of a Maha Shakti Peeth visited here (must match badges.ts), only once Shubham confirms the temple visit
   jyotirlinga?: boolean; // counts toward the '12 of 12 Jyotirlingas' badge on /travel
 }
 

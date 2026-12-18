@@ -102,3 +102,6 @@ h1 { text-wrap: balance; }
 @media (min-width: 64rem) {
   .narrow > h1 { width: max-content; max-width: calc(var(--container) - 2 * var(--s-6)); }
 }
+
+/* Avoid a single word stranded on the last line of a paragraph. */
+p, li { text-wrap: pretty; }
