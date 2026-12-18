@@ -58,6 +58,12 @@ const views: { id: string; label: string; map: MapView }[] = [
   .view { display: none; width: 100%; margin: var(--s-3) 0 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
   #tv-india:checked ~ .view-india, #tv-world:checked ~ .view-world { display: block; }
   .view-india { max-width: 34rem; }
+  /* Desktop: as big as the screen height allows. */
+  @media (min-width: 64rem) {
+    .view-india { max-width: 100%; width: fit-content; margin-inline: auto; }
+    .legend { justify-content: center; }
+    .view-india svg { width: auto; height: min(calc(100vh - var(--header-h) - 6rem), 52rem); max-width: 100%; }
+  }
   svg { display: block; width: 100%; height: auto; }
   .view { background: var(--bg); }
   /* Land and coastline only, no political borders (see lib/geo.ts). */

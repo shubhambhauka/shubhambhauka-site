@@ -36,7 +36,9 @@ const METROS: Target[] = [['Delhi', ['delhi']], ['Mumbai', ['mumbai']], ['Kolkat
 const CHAR_DHAM: Target[] = [['Badrinath', ['badrinath']], ['Dwarka', ['dwarka']], ['Puri', ['puri']], ['Rameswaram', ['rameswaram']]];
 const SAPTA_PURI: Target[] = [['Ayodhya', ['ayodhya']], ['Mathura', ['mathura']], ['Haridwar', ['haridwar']], ['Varanasi', ['varanasi']], ['Kanchipuram', ['kanchipuram']], ['Ujjain', ['ujjain']], ['Dwarka', ['dwarka']]];
 
-export interface Badge { id: string; icon: string; title: string; done: number; total: number; missing: string[] }
+// items = what's done (shown when the badge is tapped): label plus optional detail, e.g. state → cities.
+export interface BadgeItem { label: string; detail?: string }
+export interface Badge { id: string; icon: string; title: string; done: number; total: number; missing: string[]; items: BadgeItem[] }
 
 export function travelBadges(places: Place[]): Badge[] {
   const been = places.filter((p) => p.status !== 'planned');
@@ -44,22 +46,26 @@ export function travelBadges(places: Place[]): Badge[] {
   const states = new Set(been.map((p) => p.state).filter(Boolean) as string[]);
   const byIds = (id: string, icon: string, title: string, t: Target[]): Badge => {
     const hit = t.filter(([, alts]) => alts.some((a) => ids.has(a)));
-    return { id, icon, title, done: hit.length, total: t.length, missing: t.filter((x) => !hit.includes(x)).map(([n]) => n) };
+    return { id, icon, title, done: hit.length, total: t.length, missing: t.filter((x) => !hit.includes(x)).map(([n]) => n), items: hit.map(([n]) => ({ label: n })) };
   };
-  const byList = (id: string, icon: string, title: string, list: string[]): Badge => ({
-    id, icon, title, done: list.filter((s) => states.has(s)).length, total: list.length, missing: list.filter((s) => !states.has(s)),
-  });
+  const citiesIn = (st: string) => been.filter((p) => p.state === st).map((p) => p.name).join(', ');
+  const byList = (id: string, icon: string, title: string, list: string[]): Badge => {
+    const hit = list.filter((s) => states.has(s));
+    return { id, icon, title, done: hit.length, total: list.length, missing: list.filter((s) => !states.has(s)), items: hit.map((s) => ({ label: s, detail: citiesIn(s) })) };
+  };
   const regions = Object.entries(REGIONS);
   const regionHit = regions.filter(([, l]) => l.some((s) => states.has(s))).map(([r]) => r);
-  const jl = been.filter((p) => p.jyotirlinga).length;
+  const jl = been.filter((p) => p.jyotirlinga);
+  const jlItems = jl.map((p) => ({ label: (p.note ?? '').split(' Jyotirling')[0] || p.name, detail: p.name }));
 
   return [
-    { id: 'jyotirlinga', icon: '🕉️', title: 'Jyotirlingas', done: jl, total: 12, missing: [] },
+    { id: 'jyotirlinga', icon: '🕉️', title: 'Jyotirlingas', done: jl.length, total: 12, missing: [], items: jlItems },
     byList('states', '🗺️', 'States', STATES),
     byList('uts', '🏛️', 'Union Territories', UTS),
     byIds('capitals', '⭐', 'State capitals', CAPITALS),
     byIds('metros', '🏙️', 'Metro cities', METROS),
-    { id: 'regions', icon: '🧭', title: 'Regions of India', done: regionHit.length, total: regions.length, missing: regions.map(([r]) => r).filter((r) => !regionHit.includes(r)) },
+    { id: 'regions', icon: '🧭', title: 'Regions of India', done: regionHit.length, total: regions.length, missing: regions.map(([r]) => r).filter((r) => !regionHit.includes(r)),
+      items: regionHit.map((r) => ({ label: r, detail: REGIONS[r].filter((st) => states.has(st)).join(', ') })) },
     byIds('char-dham', '🛕', 'Char Dham', CHAR_DHAM),
     byIds('sapta-puri', '🪔', 'Sapta Puri (7 holy cities)', SAPTA_PURI),
   ].filter((b) => b.done > 0);

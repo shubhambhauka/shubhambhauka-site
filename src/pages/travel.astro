@@ -33,14 +33,25 @@ const uts = badges.find((b) => b.id === 'uts')?.done ?? 0;
       {badges.map((b) => {
         const full = b.done === b.total;
         return (
-          <li class:list={['bd', { full }]}>
-            <span class="bico" aria-hidden="true">{b.icon}</span>
-            <span class="btxt">
-              <span class="btitle">{b.title}</span>
-              <span class="bnum"><strong>{b.done}</strong> of {b.total}{full && <span class="tick"> ✓ Complete</span>}</span>
-              <span class="bar" aria-hidden="true"><span style={`width:${Math.round((b.done / b.total) * 100)}%`}></span></span>
-              {!full && b.missing.length > 0 && b.missing.length <= 3 && <span class="bnext">Still to go: {b.missing.join(', ')}</span>}
-            </span>
+          <li>
+            <details class:list={['bd', { full }]} data-track={`travel-badge-${b.id}`}>
+              <summary>
+                <span class="bico" aria-hidden="true">{b.icon}</span>
+                <span class="btxt">
+                  <span class="btitle">{b.title}</span>
+                  <span class="bnum"><strong>{b.done}</strong> of {b.total}{full && <span class="tick"> ✓ Complete</span>}</span>
+                  <span class="bar" aria-hidden="true"><span style={`width:${Math.round((b.done / b.total) * 100)}%`}></span></span>
+                  {!full && b.missing.length > 0 && b.missing.length <= 3 && <span class="bnext">Still to go: {b.missing.join(', ')}</span>}
+                </span>
+                <span class="chev" aria-hidden="true"></span>
+              </summary>
+              <ul class="done">
+                {b.items.map((it) => (
+                  <li><span class="dl">✓ {it.label}</span>{it.detail && <span class="dd">{it.detail}</span>}</li>
+                ))}
+              </ul>
+              {!full && b.missing.length > 3 && <p class="left">Still to go: {b.missing.join(', ')}</p>}
+            </details>
           </li>
         );
       })}
@@ -76,8 +87,17 @@ const uts = badges.find((b) => b.id === 'uts')?.done ?? 0;
 
 <style>
   .stats { color: var(--text-muted); margin-bottom: var(--s-5); }
-  .badges { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
-  .bd { display: flex; gap: var(--s-3); align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s-4); }
+  .badges { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); align-items: start; }
+  .bd > summary { display: flex; gap: var(--s-3); align-items: flex-start; cursor: pointer; list-style: none; }
+  .bd > summary::-webkit-details-marker { display: none; }
+  .chev { flex: none; width: 10px; height: 10px; margin-top: 6px; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); transform: rotate(45deg); transition: transform .2s; }
+  .bd[open] .chev { transform: rotate(-135deg); margin-top: 10px; }
+  .done { list-style: none; margin: var(--s-3) 0 0; padding: var(--s-3) 0 0; border-top: 1px solid var(--border); display: grid; gap: var(--s-2); }
+  .done li { display: flex; flex-direction: column; font-size: var(--fs-sm); }
+  .dl { font-weight: 600; }
+  .dd { color: var(--text-muted); font-size: var(--fs-xs); }
+  .left { margin: var(--s-3) 0 0; font-size: var(--fs-xs); color: var(--text-muted); }
+  .bd { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s-4); }
   .bd.full { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .bico { font-size: 1.6rem; line-height: 1; flex: none; width: 2.6rem; height: 2.6rem; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--accent-soft); }
   .btxt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
