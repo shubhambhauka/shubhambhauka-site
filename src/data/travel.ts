@@ -19,7 +19,7 @@ export interface Place {
 export const places: Place[] = [
   { id: 'jamshedpur', name: 'Jamshedpur', country: 'India', state: 'Jharkhand', lat: 22.8046, lon: 86.2029, status: 'home', note: 'Where I grew up' },
   { id: 'bengaluru', name: 'Bengaluru', country: 'India', state: 'Karnataka', lat: 12.9716, lon: 77.5946, status: 'home', note: 'Home today' },
-  { id: 'kolkata', name: "Kolkata", country: 'India', state: 'West Bengal', lat: 22.5726, lon: 88.3639, status: 'home', note: "5 long years, this place has my heart!" },
+  { id: 'kolkata', name: "Kolkata", country: 'India', state: 'West Bengal', lat: 22.5726, lon: 88.3639, status: 'home', note: "This place has my heart :)" },
   // Jyotirlingas (all 12)
   { id: 'varanasi', name: 'Varanasi', country: 'India', state: 'Uttar Pradesh', lat: 25.3109, lon: 83.0107, status: 'visited', when: 'Jan 2024, Jul 2024, Jan 2025, Nov 2025, Feb 2026', note: 'Kashi Vishwanath Jyotirling. My favourite ❤️', jyotirlinga: true },
   { id: 'deoghar', name: 'Deoghar', country: 'India', state: 'Jharkhand', lat: 24.4924, lon: 86.7003, status: 'visited', when: '10+ times', note: 'Baidyanath Jyotirling', jyotirlinga: true },
