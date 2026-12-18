@@ -1,6 +1,6 @@
 ---
 // Row of round social icon links. Reads socials.ts (only filled ones show).
-// Props: size ('sm' | 'md'), tone ('default' | 'inverse' for dark footer).
+// Props: size ('sm' | 'md'), tone ('default' | 'inverse' for dark footer), brand (subtle platform colours, used on /links).
 import { activeSocials, whatsappUrl, emailUrl } from '../../data/socials';
 import Icon from '../ui/Icon.astro';
 
@@ -8,8 +8,9 @@ interface Props {
   size?: 'sm' | 'md';
   tone?: 'default' | 'inverse';
   includeContact?: boolean;
+  brand?: boolean;
 }
-const { size = 'md', tone = 'default', includeContact = false } = Astro.props;
+const { size = 'md', tone = 'default', includeContact = false, brand = false } = Astro.props;
 const items = [
   ...activeSocials(),
   ...(includeContact && whatsappUrl ? [{ id: 'whatsapp', label: 'WhatsApp', icon: 'whatsapp' as const, url: whatsappUrl }] : []),
@@ -18,10 +19,10 @@ const items = [
 ---
 
 {items.length > 0 && (
-  <ul class:list={['socials', size, tone]}>
+  <ul class:list={['socials', size, tone, { brand }]}>
     {items.map((s) => (
       <li>
-        <a href={s.url} target={s.url.startsWith('http') ? '_blank' : undefined} rel="noopener me" aria-label={s.label} data-track={`social-${s.id}`}>
+        <a class={`s-${s.id}`} href={s.url} target={s.url.startsWith('http') ? '_blank' : undefined} rel="noopener me" aria-label={s.label} data-track={`social-${s.id}`}>
           <Icon name={s.icon} size={size === 'sm' ? 18 : 20} />
         </a>
       </li>
@@ -46,4 +47,19 @@ const items = [
   a:hover { color: var(--accent); border-color: var(--accent); }
   .inverse a { background: transparent; color: var(--footer-text); border-color: rgba(255, 255, 255, 0.15); }
   .inverse a:hover { color: #fff; border-color: #fff; }
+  /* Brand tint: icon in the platform's colour on a faint wash of the same colour. */
+  .brand a { --b: var(--accent); color: var(--b); background: color-mix(in srgb, var(--b) 12%, var(--surface)); border-color: color-mix(in srgb, var(--b) 35%, transparent); }
+  .brand a:hover { color: var(--b); border-color: var(--b); background: color-mix(in srgb, var(--b) 20%, var(--surface)); }
+  .brand .s-instagram { --b: #e1306c; }
+  .brand .s-youtube { --b: #ff0033; }
+  .brand .s-x { --b: var(--text); }
+  .brand .s-linkedin { --b: #0a66c2; }
+  .brand .s-telegram { --b: #229ed9; }
+  .brand .s-whatsapp { --b: #25d366; }
+  .brand .s-email { --b: var(--accent); }
+  :global(:root[data-theme='dark']) .brand .s-instagram { --b: #ff6b9a; }
+  :global(:root[data-theme='dark']) .brand .s-youtube { --b: #ff5a66; }
+  :global(:root[data-theme='dark']) .brand .s-linkedin { --b: #4d9be6; }
+  :global(:root[data-theme='dark']) .brand .s-telegram { --b: #4fc3f7; }
+  :global(:root[data-theme='dark']) .brand a { background: color-mix(in srgb, var(--b) 14%, var(--surface)); border-color: color-mix(in srgb, var(--b) 45%, transparent); }
 </style>
