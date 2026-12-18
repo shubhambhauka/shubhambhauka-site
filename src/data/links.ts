@@ -133,7 +133,7 @@ export const links: LinkItem[] = [
     url: '/',
     icon: 'globe',
     subtitle: 'About me, travel map & more',
-    enabled: true,
+    enabled: false, // replaced by the 'Explore my website' card under the name (LinkHub.astro), 2026-12-18
     group: 'site',
   },
 ];

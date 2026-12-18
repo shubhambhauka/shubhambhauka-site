@@ -21,7 +21,6 @@ if (missing.length) console.warn(`[links] Hidden until filled in socials.ts: ${m
 
 <div class="hub">
   <div class="tools">
-    <a class="back" href="/" data-track="links-to-website">Website <span aria-hidden="true">→</span></a>
     <ThemeToggle />
   </div>
 
@@ -30,6 +29,11 @@ if (missing.length) console.warn(`[links] Hidden until filled in socials.ts: ${m
     <h1><span class="visually-hidden">{profile.name}</span><Signature height="3.4rem" weight={14} decorative /></h1>
     <p class="role">{profile.role} · {profile.city}</p>
     <SocialRow includeContact />
+    <a class="site-card" href="/" data-track="links-to-website">
+      <span class="g" aria-hidden="true">🌐</span>
+      <span class="t"><strong>Explore my website</strong><span>About me, travel map &amp; more</span></span>
+      <span class="ar" aria-hidden="true">→</span>
+    </a>
   </header>
 
   <ul class="list">
@@ -60,12 +64,17 @@ if (missing.length) console.warn(`[links] Hidden until filled in socials.ts: ${m
     position: relative;
   }
   .tools { position: absolute; top: max(var(--s-2), env(safe-area-inset-top)); right: var(--s-2); display: flex; align-items: center; gap: var(--s-1); }
-  .back {
-    display: inline-flex; align-items: center; gap: 0.3rem; min-height: 36px; padding: 0 var(--s-3);
-    border-radius: var(--radius-pill); font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted);
-    text-decoration: none; border: 1px solid var(--border); background: var(--surface);
+  .site-card {
+    display: flex; align-items: center; gap: var(--s-3); width: 100%; margin-top: var(--s-4);
+    padding: var(--s-3) var(--s-4); min-height: 60px; border-radius: var(--radius);
+    border: 2px solid var(--accent); background: var(--accent-soft); color: var(--text);
+    text-decoration: none; text-align: left;
   }
-  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .site-card:hover { color: var(--text); filter: brightness(1.05); }
+  .site-card .g { font-size: 1.5rem; }
+  .site-card .t { display: flex; flex-direction: column; flex: 1; line-height: 1.3; }
+  .site-card .t span { font-size: var(--fs-xs); color: var(--text-muted); }
+  .site-card .ar { color: var(--accent); font-weight: 700; font-size: 1.2rem; }
   .intro { text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: var(--s-5); }
   .intro :global(.avatar) { margin-bottom: var(--s-4); }
   h1 { margin: 0 0 var(--s-2); display: flex; justify-content: center; }
