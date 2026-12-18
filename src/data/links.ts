@@ -59,7 +59,7 @@ export const links: LinkItem[] = [
     url: '/community/',
     icon: 'users',
     subtitle: 'Thoughtful conversations on money, markets & ideas',
-    enabled: true,
+    enabled: false, // removed from the link page 2026-12-18 (user request)
     group: 'content',
   },
   {
