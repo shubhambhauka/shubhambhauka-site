@@ -68,7 +68,6 @@ export const places: Place[] = [
   { id: 'badrinath', name: 'Badrinath', country: 'India', state: 'Uttarakhand', lat: 30.7433, lon: 79.4938, status: 'visited' },
   { id: 'haridwar', name: 'Haridwar', country: 'India', state: 'Uttarakhand', lat: 29.9457, lon: 78.1642, status: 'visited' },
   { id: 'tarapith', name: 'Tarapith', country: 'India', state: 'West Bengal', lat: 24.1147, lon: 87.7979, status: 'visited' },
-  { id: 'dakshineswar', name: 'Dakshineswar & Belur Math', country: 'India', state: 'West Bengal', lat: 22.655, lon: 88.357, status: 'visited' },
   { id: 'mathura', name: 'Mathura', country: 'India', state: 'Uttar Pradesh', lat: 27.4924, lon: 77.6737, status: 'visited' },
   { id: 'vrindavan', name: 'Vrindavan', country: 'India', state: 'Uttar Pradesh', lat: 27.565, lon: 77.6593, status: 'visited' },
   { id: 'shirdi', name: 'Shirdi', country: 'India', state: 'Maharashtra', lat: 19.7645, lon: 74.4769, status: 'visited' },
