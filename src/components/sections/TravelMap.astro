@@ -6,14 +6,16 @@ import { worldMap, indiaMap, type MapView } from '../../lib/geo';
 
 interface Props { places: Place[] }
 const { places } = Astro.props;
+// The World tab appears automatically once a place outside India is added.
+const abroad = places.some((p) => p.country !== 'India');
 const views: { id: string; label: string; map: MapView }[] = [
   { id: 'india', label: 'India', map: indiaMap(places) },
-  { id: 'world', label: 'World', map: worldMap(places) },
+  ...(abroad ? [{ id: 'world', label: 'World', map: worldMap(places) }] : []),
 ];
 ---
 
 <div class="tmap">
-  <div class="tabs" role="radiogroup" aria-label="Map view">
+  <div class:list={['tabs', { single: views.length === 1 }]} role="radiogroup" aria-label="Map view">
     {views.map((v, i) => (
       <>
         <input type="radio" name="tmap-view" id={`tv-${v.id}`} checked={i === 0} class="visually-hidden" />
@@ -49,6 +51,8 @@ const views: { id: string; label: string; map: MapView }[] = [
     border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--surface);
     font-weight: 600; font-size: var(--fs-sm); cursor: pointer;
   }
+  .single label { display: none; }
+  .single .view { margin-top: 0; }
   input:checked + label { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
   .view { display: none; width: 100%; margin: var(--s-3) 0 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }

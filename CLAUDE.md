@@ -54,3 +54,4 @@ New shells may not have Node/Git/gh on PATH; refresh first:
 - 2026-12-07: Clarity project ID set: zpb13u3niy (live).
 - 2026-12-07: Link page address is now /links (nav, buttons, share, canonical, sitemap). /contact is a redirect to /links so old shares work. Tell user to use shubhambhauka.com/links in bios.
 - 2026-12-18: Travel map filled from user's sheet (for-website/Travel-Map-Template.xlsx): 44 places incl. all 12 Jyotirlingas (jyotirlinga: true → '12 of 12' badge on /travel). User has not travelled outside India yet.
+- 2026-12-18: World map tab hidden automatically while all places are in India (TravelMap.astro: appears once a non-India place is added). Desktop page h1s may run past the 40rem text column (base.css) so short titles stay on one line; text-wrap: balance everywhere.

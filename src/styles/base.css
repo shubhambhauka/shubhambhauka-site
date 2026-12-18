@@ -95,3 +95,10 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--s-6) 0; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Page headings: balanced wrapping on phones; on desktop let them run past the text column so
+   short titles sit on one line (long ones still wrap, but evenly). */
+h1 { text-wrap: balance; }
+@media (min-width: 64rem) {
+  .narrow > h1 { width: max-content; max-width: calc(var(--container) - 2 * var(--s-6)); }
+}
