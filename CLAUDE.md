@@ -53,3 +53,4 @@ New shells may not have Node/Git/gh on PATH; refresh first:
 - 2026-12-07: City shown everywhere as "Bengaluru, India" (profile.city). Added stale-page guard: Head.astro compares BUILD_ID (src/lib/build.ts) with uncached /version.json and reloads once if the page is an old cached copy (user saw old "Writing" menu from cache). Links page: tagline removed; email button = bhauka3@gmail.com until domain email exists.
 - 2026-12-07: Clarity project ID set: zpb13u3niy (live).
 - 2026-12-07: Link page address is now /links (nav, buttons, share, canonical, sitemap). /contact is a redirect to /links so old shares work. Tell user to use shubhambhauka.com/links in bios.
+- 2026-12-18: Travel map filled from user's sheet (for-website/Travel-Map-Template.xlsx): 44 places incl. all 12 Jyotirlingas (jyotirlinga: true → '12 of 12' badge on /travel). User has not travelled outside India yet.

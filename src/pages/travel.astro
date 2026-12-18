@@ -11,6 +11,7 @@ const groups = [
 ] as const;
 const countries = new Set(places.filter((p) => p.status !== 'planned').map((p) => p.country)).size;
 const cities = places.filter((p) => p.status !== 'planned').length;
+const jyotirlingas = places.filter((p) => p.jyotirlinga && p.status !== 'planned').length;
 ---
 
 <BaseLayout title="Travel map" description="A growing map of the places Shubham Bhauka has lived, visited and plans to explore.">
@@ -20,6 +21,9 @@ const cities = places.filter((p) => p.status !== 'planned').length;
       <h1>Places that shaped how I think</h1>
       <p class="lead">Every trip changes the lens a little. This map grows as I go. Tap a pin to see the story.</p>
       <p class="stats"><strong>{cities}</strong> places · <strong>{countries}</strong> {countries === 1 ? 'country' : 'countries'}</p>
+      {jyotirlingas > 0 && (
+        <p class="badge"><span class="om" aria-hidden="true">🕉</span> <strong>{jyotirlingas} of 12</strong> Jyotirlingas visited{jyotirlingas === 12 && <span class="done">All twelve ✓</span>}</p>
+      )}
     </div>
     <TravelMap places={places} />
   </Section>
@@ -52,12 +56,18 @@ const cities = places.filter((p) => p.status !== 'planned').length;
 </BaseLayout>
 
 <style>
-  .stats { color: var(--text-muted); margin-bottom: var(--s-5); }
+  .stats { color: var(--text-muted); margin-bottom: var(--s-3); }
+  .badge {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-2);
+    margin: 0 0 var(--s-5); padding: 0.45rem 0.9rem; border-radius: var(--radius-pill);
+    background: var(--accent-soft); color: var(--text); font-size: var(--fs-sm);
+  }
+  .badge strong { color: var(--accent); }
+  .done { font-size: var(--fs-xs); font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius-pill); padding: 0.1rem 0.55rem; }
   .stats strong { color: var(--accent); font-size: var(--fs-lg); }
   .groups { display: grid; gap: var(--s-6); }
-  @media (min-width: 48rem) { .groups { grid-template-columns: repeat(3, 1fr); } }
   .groups h2 { font-size: var(--fs-xl); }
-  .places { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+  .places { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
   .places li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s-3) var(--s-4); display: flex; flex-direction: column; scroll-margin-top: calc(var(--header-h) + 16px); }
   .places li:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .pname { font-weight: 700; }
