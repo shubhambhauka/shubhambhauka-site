@@ -6,7 +6,7 @@
 //   'auto:latest-post'  → newest article on /writing
 //   ''                  → hidden until you fill it in (see socials.ts)
 import type { IconName } from '../components/ui/icons';
-import { socials, whatsappUrl, emailUrl, community } from './socials';
+import { socials, contact, whatsappUrl, emailUrl, community } from './socials';
 
 export interface LinkItem {
   id: string;
@@ -124,6 +124,7 @@ export const links: LinkItem[] = [
     label: 'Email me',
     url: emailUrl,
     icon: 'mail',
+    subtitle: contact.email,
     enabled: true,
     group: 'connect',
   },
